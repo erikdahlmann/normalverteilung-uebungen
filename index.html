@@ -1,0 +1,1784 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intervalle und Normalverteilung · Selbstlernseite</title>
+<meta name="description" content="Prognoseintervalle, Konfidenzintervalle, Stichprobenumfang und Normalverteilung: fünf Erklärkapitel mit beweglichen Grafiken, 14 Sachaufgaben und ein Klausurtraining, Mathe-LK Q2.">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+  :root {
+    --papier: #fbfaf7;
+    --karte: #ffffff;
+    --tinte: #2b2b33;
+    --grau: #6f6b78;
+    --linie: #e6e1d6;
+    --rot: #e2653f;
+    --blau: #3f6fae;
+    --gelb: #f0b429;
+    --gruen: #3d8f6f;
+    --balken: #c9d6e8;
+    --schatten: 0 14px 40px rgba(40, 35, 30, 0.10);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--papier);
+    color: var(--tinte);
+    font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 18px;
+    line-height: 1.55;
+    transition: padding-right .25s;
+  }
+  a { color: var(--blau); }
+  .breite { width: min(1100px, 100% - 32px); margin-inline: auto; }
+  button, input { font: inherit; }
+
+  /* ── Kopf ── */
+  header { padding: 56px 0 28px; }
+  .marke { display: inline-block; padding: 4px 14px; border-radius: 999px; background: var(--tinte); color: #fff; font-size: 14px; font-weight: 600; letter-spacing: .4px; }
+  h1 { margin: 14px 0 6px; font-size: clamp(34px, 6vw, 58px); line-height: 1.05; font-weight: 700; max-width: 15em; }
+  h1 span { color: var(--rot); }
+  .unterzeile { margin: 0; color: var(--grau); font-size: 20px; max-width: 46em; }
+  .stufenweg { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .stufenweg a { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 14px; background: var(--karte); border: 1px solid var(--linie); text-decoration: none; color: var(--tinte); font-size: 16px; box-shadow: 0 4px 14px rgba(40,35,30,.06); }
+  .stufenweg b { color: #fff; border-radius: 999px; padding: 1px 10px; font-size: 14px; }
+
+  /* ── Nachschlagen ── */
+  .nachschlagen { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; margin: 18px auto 34px; }
+  .kasten { background: var(--karte); border: 1px solid var(--linie); border-radius: 20px; padding: 24px 26px; box-shadow: var(--schatten); }
+  .kasten h2 { margin: 0 0 6px; font-size: 22px; }
+  .formel { margin: 10px 0 14px; padding: 10px 6px; border-radius: 14px; background: #fff7e8; text-align: center; font-size: 1.08em; overflow-x: auto; }
+  .regeln { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .regeln td { padding: 7px 6px; border-top: 1px solid var(--linie); vertical-align: middle; }
+  .regeln td:first-child { font-weight: 600; white-space: nowrap; width: 36%; }
+  .kasten p { margin: 8px 0; font-size: 16px; }
+  .kasten ol { margin: 10px 0 0; padding-left: 22px; font-size: 16px; }
+  .kasten li { margin: 4px 0; }
+
+  /* ── Leiste ── */
+  .leiste { position: sticky; top: 0; z-index: 5; background: rgba(251, 250, 247, .93); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linie); }
+  .leiste .breite { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 12px 0; }
+  .fortschritt { flex: 1 1 260px; display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
+  .fbalken { flex: 1; height: 10px; border-radius: 5px; background: var(--linie); overflow: hidden; }
+  .fbalken div { height: 100%; width: 0; background: linear-gradient(90deg, var(--gelb), var(--rot)); transition: width .4s; }
+  .filter { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter button { font-size: 15px; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--linie); background: var(--karte); color: var(--tinte); cursor: pointer; }
+  .filter button[aria-pressed="true"] { background: var(--tinte); border-color: var(--tinte); color: #fff; }
+
+  /* ── Aufgaben ── */
+  main { padding: 30px 0 60px; display: grid; gap: 30px; }
+  .aufgabe { background: var(--karte); border: 1px solid var(--linie); border-radius: 22px; box-shadow: var(--schatten); }
+  .aufgabe[hidden] { display: none; }
+  .kopf { position: relative; min-height: 260px; padding: 28px 30px; background-size: cover; background-position: right center; background-color: #f3eee3; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 22px 22px 0 0; overflow: hidden; }
+  .kopf::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(251, 248, 240, .97) 0%, rgba(251, 248, 240, .93) 42%, rgba(251, 248, 240, .2) 75%, rgba(251, 248, 240, 0) 100%); }
+  .kopf > * { position: relative; max-width: 580px; }
+  .kopf .zeile { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .nummer { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--tinte); color: #fff; font-weight: 700; }
+  .stufe { padding: 3px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; color: #fff; }
+  .s1 { background: #2f7a5c; }
+  .s2 { background: var(--blau); }
+  .s3 { background: #b84a28; }
+  .kopf h2 { margin: 2px 0 6px; font-size: 28px; line-height: 1.15; }
+  .kopf p { margin: 0; }
+
+  .inhalt { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 26px; padding: 8px 30px 26px; align-items: start; }
+  .teile { list-style: none; margin: 0; padding: 0; }
+  .teil { padding: 18px 0; border-top: 1px solid var(--linie); transition: background .2s; }
+  .teil:first-child { border-top: 0; }
+  .teil.aktiv { background: linear-gradient(90deg, rgba(240,180,41,.13), rgba(240,180,41,0)); border-radius: 12px; }
+  .frage { display: grid; grid-template-columns: 34px 1fr; gap: 6px; }
+  .buchstabe { font-weight: 700; color: var(--rot); }
+  .werkzeuge { margin: 12px 0 0 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .werkzeuge input { width: 160px; padding: 9px 12px; border-radius: 12px; border: 1.5px solid #cfc9bc; background: #fffdf8; }
+  .werkzeuge input:focus { outline: 3px solid rgba(240, 180, 41, .45); border-color: var(--gelb); }
+  .werkzeuge button { font-weight: 600; padding: 9px 16px; border-radius: 12px; border: 0; background: var(--tinte); color: #fff; cursor: pointer; }
+  .werkzeuge button.zeigen { background: #eef2f8; color: var(--blau); display: inline-flex; align-items: center; gap: 6px; }
+  .werkzeuge button.zeigen svg { width: 18px; height: 18px; }
+  .meldung { font-weight: 600; font-size: 16px; }
+  .meldung.richtig { color: var(--gruen); }
+  .meldung.falsch { color: var(--rot); }
+  .meldung.fast { color: #b07a00; }
+  .teil.geloest .buchstabe::after { content: " ✓"; color: var(--gruen); }
+  details { margin: 10px 0 0 34px; border-radius: 14px; border: 1px solid var(--linie); background: #fcfbf8; }
+  details + details { margin-top: 8px; }
+  summary { cursor: pointer; padding: 10px 16px; font-weight: 600; font-size: 16px; list-style: none; display: flex; align-items: center; gap: 8px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "▸"; transition: transform .2s; }
+  details[open] summary::before { transform: rotate(90deg); }
+  details.tipp summary { color: #9a6a00; }
+  details.loesung summary { color: var(--blau); }
+  .rechnung { padding: 4px 18px 14px; overflow-x: auto; }
+  .rechnung .katex-display { margin: .5em 0; text-align: left; }
+  .rechnung .katex-display > .katex { text-align: left; }
+  .rechnung p { margin: .5em 0; }
+
+  /* ── Diagramm ── */
+  .diagramm { position: sticky; top: 76px; margin-top: 18px; padding: 16px 16px 12px; border: 1px solid var(--linie); border-radius: 18px; background: #fdfcf9; }
+  .diagramm .oben { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .diagramm .titel { font-weight: 700; font-size: 16px; }
+  .umschalter { display: inline-flex; border: 1.5px solid var(--linie); border-radius: 999px; overflow: hidden; }
+  .umschalter button { border: 0; background: transparent; padding: 3px 10px; font-size: 13px; font-weight: 600; color: var(--grau); cursor: pointer; }
+  .umschalter button[aria-pressed="true"] { background: var(--tinte); color: #fff; }
+  .diagramm svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  .diagramm .achse { stroke: #bdb6a8; stroke-width: 1; }
+  .diagramm .gitter { stroke: #ece7dc; stroke-width: 1; }
+  .diagramm text { font-size: 11px; fill: var(--grau); font-family: inherit; }
+  .diagramm rect.b { fill: var(--balken); transition: fill .2s; }
+  .diagramm rect.b.an { fill: var(--rot); }
+  .diagramm rect.b.hover { fill: var(--gelb); }
+  .diagramm .info { min-height: 2.9em; margin-top: 6px; font-size: 15px; }
+  .diagramm .info .wert { font-weight: 700; color: var(--rot); }
+  .diagramm .hoverinfo { font-size: 13px; color: var(--grau); min-height: 1.4em; }
+  .regler { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; margin-top: 8px; font-size: 15px; }
+  .regler input { width: 100%; accent-color: var(--rot); }
+  .regler output { font-weight: 700; min-width: 4.5em; text-align: right; }
+  .uebernehmen { margin-top: 8px; border: 0; background: none; color: var(--blau); font-size: 14px; font-weight: 600; cursor: pointer; padding: 0; }
+
+
+  @media (max-width: 1000px) {
+    .inhalt { grid-template-columns: 1fr; }
+    .diagramm { position: static; order: -1; margin-top: 10px; }
+  }
+  @media (max-width: 820px) {
+    body { font-size: 17px; }
+    .nachschlagen { grid-template-columns: 1fr; }
+    .kopf { min-height: 0; padding-top: 52vw; background-size: 100% auto; background-position: center top; background-repeat: no-repeat; }
+    .kopf::before { background: linear-gradient(180deg, rgba(251, 248, 240, 0) 0, rgba(251, 248, 240, 0) 38vw, rgba(251, 248, 240, 1) 60vw); }
+    .leiste .breite { gap: 8px; padding: 8px 0; }
+    .fortschritt { font-size: 13px; flex-basis: 100%; }
+    .filter { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
+    .filter button { font-size: 13px; padding: 4px 11px; white-space: nowrap; }
+    .inhalt { padding: 6px 18px 20px; }
+    .kopf { padding-left: 18px; padding-right: 18px; }
+    .werkzeuge, details { margin-left: 0; }
+  }
+
+  /* ── Ergänzungen ── */
+  .weitere { margin-top: 18px; font-size: 16px; color: var(--grau); }
+  .weitere a { font-weight: 600; text-decoration: none; }
+  .weitere a:hover { text-decoration: underline; }
+  details.nachschlag { margin: 18px auto 34px; border: 0; background: none; }
+  details.nachschlag > summary { display: inline-flex; padding: 10px 18px; border-radius: 14px; background: var(--karte); border: 1px solid var(--linie); box-shadow: 0 4px 14px rgba(40,35,30,.06); font-size: 17px; color: var(--tinte); }
+  details.nachschlag .nachschlagen { margin: 16px 0 0; width: 100%; }
+  .diagramm line.mu { stroke: var(--tinte); stroke-width: 1.4; stroke-dasharray: 4 3; }
+  .diagramm text.mutext { font-weight: 700; fill: var(--tinte); font-size: 12px; }
+  .diagramm rect.band { fill: rgba(61, 143, 111, .14); stroke: rgba(61, 143, 111, .55); stroke-width: 1; stroke-dasharray: 3 3; }
+  .diagramm .kennzeile { display: flex; gap: 16px; font-size: 15px; margin-top: 2px; }
+  .diagramm .kennzeile b { font-variant-numeric: tabular-nums; }
+  .seitenbox { position: sticky; top: 76px; margin-top: 18px; padding: 16px 16px 14px; border: 1px solid var(--linie); border-radius: 18px; background: #fdfcf9; }
+  .seitenbox .titel { font-weight: 700; font-size: 16px; margin-bottom: 10px; }
+  .seitenbox table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .seitenbox th, .seitenbox td { border: 1px solid var(--linie); padding: 5px 6px; text-align: center; }
+  .seitenbox th { background: #f3eee3; font-weight: 700; }
+  .seitenbox .quer { overflow-x: auto; }
+  .seitenbox .quer table { min-width: 100%; }
+  .seitenbox .quer th:first-child, .seitenbox .quer td:first-child { white-space: nowrap; background: #f3eee3; font-weight: 700; }
+  .seitenbox .hinweis { margin: 10px 0 0; font-size: 13px; color: var(--grau); display: flex; gap: 6px; align-items: flex-start; }
+  .seitenbox .hinweis svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--rot); }
+  @media (max-width: 1000px) { .seitenbox { position: static; order: -1; margin-top: 10px; } }
+
+  /* ── Neu auf dieser Seite ── */
+  .kopf.ohne { min-height: 0; padding-top: 30px; background: #f6f1e6; }
+  .kopf.ohne::before { display: none; }
+  .teilpille { padding: 3px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; background: #fff; color: var(--tinte); border: 1.5px solid var(--tinte); }
+  .stufenweg b.k { background: var(--tinte); }
+
+  /* Abschnitte */
+  .abschnitt { margin: 46px auto 10px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .abschnitt h2 { margin: 0; font-size: clamp(26px, 3.6vw, 36px); line-height: 1.1; }
+  .abschnitt h2 span { color: var(--rot); }
+  .abschnitt p { margin: 0; color: var(--grau); font-size: 17px; flex-basis: 100%; max-width: 46em; }
+  main .abschnitt { margin: 26px 0 -6px; }
+
+  /* Erklärkapitel */
+  .kapitelliste { display: grid; gap: 30px; margin-bottom: 20px; }
+  .kapitel { background: var(--karte); border: 1px solid var(--linie); border-radius: 22px; box-shadow: var(--schatten); padding: 28px 30px 24px; display: grid; grid-template-columns: minmax(0, 1fr) 410px; gap: 18px 30px; align-items: start; }
+  .kapitel .text h3 { margin: 4px 0 8px; font-size: 26px; line-height: 1.15; }
+  .kapitel .text p { margin: 8px 0; }
+  .kapitel .text .merke { margin: 14px 0; padding: 12px 16px; border-radius: 14px; background: #fff7e8; }
+  .kapitel .text .merke b:first-child { display: block; font-size: 14px; letter-spacing: .3px; color: #8a5a00; margin-bottom: 2px; }
+  .kapitel .text ol, .kapitel .text ul { margin: 8px 0; padding-left: 22px; }
+  .kapitel .text li { margin: 4px 0; }
+  .kapitel .knr { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--tinte); color: #fff; font-weight: 700; font-size: 15px; }
+  .kapitel .diagramm { margin-top: 0; top: 20px; }
+  .kurzcheck { grid-column: 1 / -1; border-top: 1px solid var(--linie); padding-top: 14px; }
+  .kurzcheck .kc { font-size: 14px; font-weight: 700; letter-spacing: .4px; color: var(--rot); text-transform: uppercase; }
+  .kurzcheck .teil { padding: 6px 0 0; border: 0; }
+  .wahl { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+  .wahl button { border: 1.5px solid var(--linie); background: var(--karte); border-radius: 999px; padding: 3px 11px; font-size: 14px; font-weight: 600; color: var(--tinte); cursor: pointer; }
+  .wahl button[aria-pressed="true"] { background: var(--tinte); border-color: var(--tinte); color: #fff; }
+  .reglerzeile { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 15px; flex-wrap: wrap; }
+
+  /* Grafiken */
+  .diagramm path.kurve { fill: none; stroke: var(--blau); stroke-width: 2.2; }
+  .diagramm path.kurve2 { fill: none; stroke: var(--rot); stroke-width: 2.2; }
+  .diagramm path.flaeche { fill: rgba(226, 101, 63, .28); stroke: none; }
+  .diagramm path.flaeche2 { fill: rgba(63, 111, 174, .22); stroke: none; }
+  .diagramm path.treppe { fill: none; stroke: var(--gruen); stroke-width: 2; }
+  .diagramm path.trichter { fill: rgba(61, 143, 111, .10); stroke: var(--gruen); stroke-width: 2; }
+  .diagramm line.hilfe { stroke: var(--tinte); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .diagramm line.hlinie { stroke: var(--rot); stroke-width: 2; }
+  .diagramm line.vlinie { stroke: var(--blau); stroke-width: 2; }
+  .diagramm line.intervall { stroke-width: 6; stroke-linecap: round; }
+  .diagramm line.intervall.rot { stroke: var(--rot); }
+  .diagramm line.intervall.blau { stroke: var(--blau); }
+  .diagramm line.intervall.gruen { stroke: var(--gruen); }
+  .diagramm circle.punkt { fill: var(--tinte); stroke: #fff; stroke-width: 1.5; }
+  .diagramm circle.wende { fill: var(--gelb); stroke: var(--tinte); stroke-width: 1.2; }
+  .diagramm text.marke { font-weight: 700; fill: var(--tinte); font-size: 12px; }
+  .diagramm text.rot { fill: #b84a28; font-weight: 700; }
+  .diagramm text.blau { fill: var(--blau); font-weight: 700; }
+  .diagramm rect.b.innen { fill: #7fae99; }
+  .diagramm .legende { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--grau); margin-top: 2px; }
+  .diagramm .legende i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+  .diagramm.zu { min-height: 120px; display: grid; place-items: center; text-align: center; color: var(--grau); font-size: 15px; }
+  .diagramm.zu svg { display: none; }
+
+  /* Werte-Tabelle */
+  .seite { position: sticky; top: 76px; display: grid; gap: 12px; margin-top: 18px; }
+  .seite .diagramm { position: static; margin-top: 0; }
+  .werte { padding: 14px 16px 12px; border: 1px solid var(--linie); border-radius: 18px; background: #fdfcf9; }
+  .werte .titel { font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+  .werte table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .werte td { border-top: 1px solid var(--linie); padding: 5px 6px; }
+  .werte td:last-child { text-align: right; font-weight: 600; }
+  .werte .hinweis { margin: 8px 0 0; font-size: 13px; color: var(--grau); }
+
+  /* Freitext */
+  .frei { margin: 12px 0 0 34px; }
+  .frei textarea { width: 100%; min-height: 84px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cfc9bc; background: #fffdf8; font: inherit; font-size: 16px; resize: vertical; }
+  .frei textarea:focus { outline: 3px solid rgba(240, 180, 41, .45); border-color: var(--gelb); }
+  ul.check { list-style: none; padding: 0; margin: .4em 0 .6em; }
+  ul.check li { padding-left: 26px; position: relative; margin: 4px 0; }
+  ul.check li::before { content: ""; position: absolute; left: 2px; top: .3em; width: 14px; height: 14px; border-radius: 4px; border: 2px solid var(--gruen); }
+  .rechnung .checktitel { margin: .8em 0 .2em; font-weight: 700; font-size: 15px; color: var(--gruen); }
+
+  @media (max-width: 1000px) {
+    .kapitel { grid-template-columns: 1fr; }
+    .kapitel .diagramm { position: static; }
+    .seite { position: static; order: -1; margin-top: 10px; }
+  }
+  @media (max-width: 820px) {
+    .kapitel { padding: 22px 18px 18px; }
+    .frei { margin-left: 0; }
+  }
+  @media print {
+    .leiste, .diagramm, .seite { display: none; }
+    details { break-inside: avoid; }
+  }
+
+</style>
+</head>
+<body>
+  <header class="breite">
+    <span class="marke">Mathe-LK Q2 · Stochastik</span>
+    <h1>Intervalle und <span>Normalverteilung</span></h1>
+    <p class="unterzeile">Der letzte Teil der Stochastik vor dem Abitur. Zuerst erklären fünf kurze Kapitel mit beweglichen Grafiken, worum es geht. Danach übst du an 14 Sachaufgaben. Am Ende steht ein Klausurtraining mit einem Teil ohne und einem Teil mit Hilfsmitteln.</p>
+    <nav class="stufenweg" aria-label="Teile der Seite">
+      <a href="#erklaeren"><b class="k">K1–K5</b> Erklären</a>
+      <a href="#aufgabe-1"><b class="s1">1–6</b> Prognose und Konfidenz</a>
+      <a href="#aufgabe-7"><b class="s2">7–14</b> Normalverteilung</a>
+      <a href="#aufgabe-15"><b class="s3">15–20</b> Klausurtraining</a>
+    </nav>
+    <p class="weitere">Mehr üben: <a href="https://dm-pkg.de/Bernoulli-Formel/uebungen/">Bernoulli-Formel</a> · <a href="https://dm-pkg.de/binomialverteilung-uebungen/">Binomialverteilung</a> · <a href="https://dm-pkg.de/erwartungswert-standardabweichung/">Erwartungswert und Streuung</a> · <a href="https://dm-pkg.de/hypothesentest/uebungen/">Hypothesentest</a></p>
+  </header>
+
+  <details class="breite nachschlag">
+    <summary>Zum Nachschlagen: alle Formeln</summary>
+    <section class="nachschlagen" aria-label="Zum Nachschlagen" style="grid-template-columns:1fr 1fr">
+      <div class="kasten">
+        <h2>Prognoseintervall</h2>
+        <p>Die Trefferwahrscheinlichkeit \(p\) ist bekannt. In diesem Intervall liegt die Trefferzahl \(X\) mit der Wahrscheinlichkeit aus der Tabelle:</p>
+        <div class="formel">\(\left[\,n p - c\sqrt{n p(1-p)}\ ;\ n p + c\sqrt{n p(1-p)}\,\right]\)</div>
+        <p>Für die relative Häufigkeit \(h = \frac{X}{n}\):</p>
+        <div class="formel">\(\left[\,p - c\sqrt{\tfrac{p(1-p)}{n}}\ ;\ p + c\sqrt{\tfrac{p(1-p)}{n}}\,\right]\)</div>
+        <p>Abschätzung ohne \(p\): Weil \(p(1-p)\le \frac14\), ist die halbe Breite höchstens \(\dfrac{c}{2\sqrt n}\).</p>
+      </div>
+      <div class="kasten">
+        <h2>Sicherheit \(c\)</h2>
+        <table class="regeln">
+          <tr><td>\(c = 1\)</td><td>68,3 %</td></tr>
+          <tr><td>\(c = 1{,}64\)</td><td>90 %</td></tr>
+          <tr><td>\(c = 1{,}96\)</td><td>95 %</td></tr>
+          <tr><td>\(c = 2\)</td><td>95,4 %</td></tr>
+          <tr><td>\(c = 2{,}58\)</td><td>99 %</td></tr>
+          <tr><td>\(c = 3\)</td><td>99,7 %</td></tr>
+        </table>
+        <p>Die Werte gelten gut, wenn \(\sigma = \sqrt{n p (1-p)} > 3\) ist.</p>
+      </div>
+      <div class="kasten">
+        <h2>Konfidenzintervall</h2>
+        <p>Die relative Häufigkeit \(h\) ist gemessen, \(p\) ist unbekannt. Das Konfidenzintervall enthält alle \(p\), deren Prognoseintervall \(h\) enthält. Man löst</p>
+        <div class="formel">\(|h - p| = c\sqrt{\dfrac{p(1-p)}{n}}\)</div>
+        <p>nach \(p\) auf (quadrieren, quadratische Gleichung). Die beiden Lösungen sind die Grenzen.</p>
+        <p>Näherung zur Kontrolle: \(\left[\,h - c\sqrt{\tfrac{h(1-h)}{n}}\ ;\ h + c\sqrt{\tfrac{h(1-h)}{n}}\,\right]\)</p>
+        <p><b>Stichprobenumfang:</b> Die halbe Breite soll höchstens \(d\) sein. Ohne Vorwissen über \(p\) gilt \(n \ge \dfrac{c^2}{4d^2}\), sonst \(n \ge \dfrac{c^2\,p(1-p)}{d^2}\).</p>
+      </div>
+      <div class="kasten">
+        <h2>Normalverteilung</h2>
+        <div class="formel">\(\varphi_{\mu;\sigma}(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac12\left(\frac{x-\mu}{\sigma}\right)^2}\)</div>
+        <p>\(P(a\le X\le b) = \displaystyle\int_a^b \varphi_{\mu;\sigma}(x)\,dx = \Phi_{\mu;\sigma}(b) - \Phi_{\mu;\sigma}(a)\)</p>
+        <p>Hochpunkt bei \(x=\mu\), Wendestellen bei \(\mu-\sigma\) und \(\mu+\sigma\). Die ganze Fläche unter der Kurve ist 1. Einzelne Werte haben die Wahrscheinlichkeit 0, deshalb ist es egal, ob \(\lt\) oder \(\le\) steht.</p>
+        <p>Umkehrung: Aus \(P(X\le x) = \alpha\) folgt \(x = \mu + z\cdot\sigma\) mit \(\Phi(z) = \alpha\).</p>
+        <p>Näherung: Ist \(\sigma > 3\), so ist \(B_{n;p}(k) \approx \varphi_{\mu;\sigma}(k)\) mit \(\mu = np\) und \(\sigma = \sqrt{np(1-p)}\).</p>
+      </div>
+    </section>
+  </details>
+
+  <section class="breite" id="erklaeren" aria-label="Erklärkapitel">
+    <div class="abschnitt"><h2>Teil 1 · <span>Erklären</span></h2><p>Bewege die Regler und sieh zu, was passiert. Jedes Kapitel endet mit einem Kurzcheck.</p></div>
+    <div class="kapitelliste" id="kapitel"></div>
+  </section>
+
+  <div class="leiste">
+    <div class="breite">
+      <div class="fortschritt">
+        <span id="zaehler">0 von 0 Ergebnissen richtig</span>
+        <div class="fbalken"><div id="fbalken"></div></div>
+      </div>
+      <div class="filter" role="group" aria-label="Aufgaben filtern">
+        <button data-stufe="0" aria-pressed="true">Alle</button>
+        <button data-stufe="1" aria-pressed="false">Prognose und Konfidenz</button>
+        <button data-stufe="2" aria-pressed="false">Normalverteilung</button>
+        <button data-stufe="3" aria-pressed="false">Klausurtraining</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="breite" id="aufgaben"></main>
+
+  <footer class="breite" style="padding:30px 0 50px;color:var(--grau);font-size:15px;text-align:center">
+    Wahrscheinlichkeiten auf vier Nachkommastellen. Eingabe als Dezimalzahl (0,2627) oder in Prozent (26,27 %). Grenzen von Intervallen auf vier Nachkommastellen, Anzahlen und Messwerte auf zwei.
+  </footer>
+
+<script>if ("scrollRestoration" in history) history.scrollRestoration = "manual"; if (!location.hash) window.scrollTo(0, 0);</script>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+/* ───────── Mathematik ───────── */
+function erfNaeh(x) {
+  // erfc nach Numerical Recipes (Fehler unter 1,2·10⁻⁷)
+  const t = 1 / (1 + 0.5 * Math.abs(x));
+  const y = 1 - t * Math.exp(-x * x - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+  return x >= 0 ? y : -y;
+}
+const N = {
+  Phi: (x, mu = 0, s = 1) => (x === Infinity ? 1 : x === -Infinity ? 0 : 0.5 * (1 + erfNaeh((x - mu) / (s * Math.SQRT2)))),
+  phi: (x, mu = 0, s = 1) => Math.exp(-0.5 * ((x - mu) / s) ** 2) / (s * Math.sqrt(2 * Math.PI)),
+  q(a) { // Umkehrfunktion von Φ (Acklam)
+    const A = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239];
+    const Bk = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572];
+    const C = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
+    const D = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+    const pl = 0.02425;
+    let x;
+    if (a < pl) { const r = Math.sqrt(-2 * Math.log(a)); x = (((((C[0] * r + C[1]) * r + C[2]) * r + C[3]) * r + C[4]) * r + C[5]) / ((((D[0] * r + D[1]) * r + D[2]) * r + D[3]) * r + 1); }
+    else if (a > 1 - pl) { const r = Math.sqrt(-2 * Math.log(1 - a)); x = -(((((C[0] * r + C[1]) * r + C[2]) * r + C[3]) * r + C[4]) * r + C[5]) / ((((D[0] * r + D[1]) * r + D[2]) * r + D[3]) * r + 1); }
+    else { const r = a - 0.5, s = r * r; x = (((((A[0] * s + A[1]) * s + A[2]) * s + A[3]) * s + A[4]) * s + A[5]) * r / (((((Bk[0] * s + Bk[1]) * s + Bk[2]) * s + Bk[3]) * s + Bk[4]) * s + 1); }
+    return x;
+  },
+};
+const lnFak = [0];
+const lnf = (n) => { for (let i = lnFak.length; i <= n; i++) lnFak[i] = lnFak[i - 1] + Math.log(i); return lnFak[n]; };
+function verteilung(n, p) {
+  const w = new Array(n + 1).fill(0);
+  if (p <= 0) { w[0] = 1; return w; }
+  if (p >= 1) { w[n] = 1; return w; }
+  const a = Math.log(p), b = Math.log(1 - p);
+  lnf(n);
+  for (let k = 0; k <= n; k++) w[k] = Math.exp(lnFak[n] - lnFak[k] - lnFak[n - k] + k * a + (n - k) * b);
+  return w;
+}
+const summe = (w, von, bis) => { let s = 0; for (let k = Math.max(0, Math.ceil(von)); k <= Math.min(w.length - 1, Math.floor(bis)); k++) s += w[k]; return Math.min(1, s); };
+
+// Konfidenzintervall exakt und genähert, Prognoseintervall relativ
+function konfidenz(h, n, c) {
+  const a = 1 + (c * c) / n, m = h + (c * c) / (2 * n), w = c * Math.sqrt((h * (1 - h)) / n + (c * c) / (4 * n * n));
+  return [(m - w) / a, (m + w) / a];
+}
+const naeherung = (h, n, c) => { const w = c * Math.sqrt((h * (1 - h)) / n); return [h - w, h + w]; };
+const prognose = (p, n, c) => { const w = c * Math.sqrt((p * (1 - p)) / n); return [p - w, p + w]; };
+const C_PROZENT = { 1: "68,3 %", 1.64: "90 %", 1.96: "95 %", 2: "95,4 %", 2.58: "99 %", 3: "99,7 %" };
+
+/* ───────── Formatieren ───────── */
+const fmt = (x, d = 4) => {
+  if (x > 0 && x < 0.00005) return "< 0,0001";
+  if (x < 1 && x > 0.99995) return "> 0,9999";
+  return x.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
+};
+const fmtZ = (x, d = 4) => x.toLocaleString("de-DE", { maximumFractionDigits: d });
+const dez = (x, d = 2) => fmtZ(x, d).replace(",", "{,}");
+const tex = (s) => katex.renderToString(s, { throwOnError: false });
+const formelnSetzen = (el) => renderMathInElement(el, { delimiters: [{ left: "\\(", right: "\\)", display: false }], throwOnError: false });
+
+const zahl = (wert) => {
+  let s = String(wert).trim().replace(/\s/g, "").replace(",", ".");
+  const prozent = s.endsWith("%");
+  if (prozent) s = s.slice(0, -1);
+  let x;
+  if (/^-?\d*\.?\d+\/\d*\.?\d+$/.test(s)) { const [a, b] = s.split("/").map(Number); x = a / b; }
+  else x = Number(s);
+  if (s === "" || !isFinite(x)) return null;
+  return { x: prozent ? x / 100 : x, prozent };
+};
+
+/* ───────── Grafiken ─────────
+   Jede Grafik: baueGrafik(box, cfg) → { setze(teilCfg), zeige(z) }
+   cfg.typ: "binom" | "normal" | "ellipse" | "breite" | "zwei"            */
+const NS = "http://www.w3.org/2000/svg";
+const GL = 48, GR = 350, GT = 16, GB = 184;
+
+function niceStep(roh) {
+  const e = Math.pow(10, Math.floor(Math.log10(roh))), m = roh / e;
+  return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e;
+}
+function ticks(a, b, anzahl = 6) {
+  const s = niceStep((b - a) / anzahl), out = [];
+  for (let x = Math.ceil(a / s - 1e-9) * s; x <= b + 1e-9; x += s) out.push(Math.round(x / s) * s || 0);
+  return out;
+}
+function zeichenflaeche(svg) {
+  svg.innerHTML = "";
+  return (tag, attr, text) => {
+    const e = document.createElementNS(NS, tag);
+    for (const a in attr) e.setAttribute(a, attr[a]);
+    if (text !== undefined) e.textContent = text;
+    svg.appendChild(e);
+    return e;
+  };
+}
+function skala(x0, x1, y0, y1) {
+  return {
+    x: (x) => GL + ((x - x0) / (x1 - x0)) * (GR - GL),
+    y: (y) => GB - ((y - y0) / (y1 - y0)) * (GB - GT),
+  };
+}
+function achsen(el, s, xt, yt, xfmt, yfmt, xname, yname) {
+  for (const y of yt) {
+    el("line", { x1: GL, x2: GR, y1: s.y(y), y2: s.y(y), class: y === yt[0] ? "achse" : "gitter" });
+    el("text", { x: GL - 5, y: s.y(y) + 4, "text-anchor": "end" }, yfmt(y));
+  }
+  for (const x of xt) el("text", { x: s.x(x), y: GB + 15, "text-anchor": "middle" }, xfmt(x));
+  el("line", { x1: GL, x2: GL, y1: GT - 4, y2: GB, class: "achse" });
+  if (xname) el("text", { x: GR, y: GB + 29, "text-anchor": "end" }, xname);
+  if (yname) el("text", { x: GL - 2, y: GT - 6, "text-anchor": "start" }, yname);
+}
+const pfad = (pkte) => pkte.map((p, i) => (i ? "L" : "M") + p[0].toFixed(2) + " " + p[1].toFixed(2)).join("");
+
+function bereichK(n, p) {
+  if (n <= 30) return [0, n];
+  const mu = n * p, s = Math.sqrt(n * p * (1 - p)) || 1;
+  let lo = Math.max(0, Math.floor(mu - 4.2 * s)), hi = Math.min(n, Math.ceil(mu + 4.2 * s));
+  if (hi - lo < 14) { lo = Math.max(0, lo - 4); hi = Math.min(n, hi + 4); }
+  return [lo, hi];
+}
+
+function baueGrafik(box, cfg0) {
+  const cfg = Object.assign({}, cfg0);
+  let z = {};
+  box.innerHTML = `<div class="oben"><span class="titel"></span>${cfg.umschalter ? `<span class="umschalter" role="group" aria-label="Darstellung"><button type="button" data-m="dichte" aria-pressed="true">Dichte φ</button><button type="button" data-m="vf" aria-pressed="false">Φ</button></span>` : ""}</div>
+    <svg viewBox="0 0 360 220" role="img"></svg>
+    <div class="kennzeile"></div><div class="legende"></div><div class="hoverinfo"></div><div class="info"></div>`;
+  const svg = box.querySelector("svg"), titel = box.querySelector(".titel"), kz = box.querySelector(".kennzeile");
+  const leg = box.querySelector(".legende"), info = box.querySelector(".info"), hinfo = box.querySelector(".hoverinfo");
+  if (cfg.umschalter) box.querySelectorAll(".umschalter button").forEach((b) => b.addEventListener("click", () => {
+    cfg.modus = b.dataset.m;
+    box.querySelectorAll(".umschalter button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    zeichnen();
+  }));
+  const legende = (eintraege) => { leg.innerHTML = eintraege.map(([farbe, text]) => `<span><i style="background:${farbe}"></i>${text}</span>`).join(""); };
+  const setzeText = (html) => { info.innerHTML = html || ""; if (html) formelnSetzen(info); };
+
+  /* ── Histogramm der Binomialverteilung ── */
+  function binom() {
+    const { n, p, rel } = cfg;
+    const mu = n * p, sg = Math.sqrt(n * p * (1 - p));
+    titel.innerHTML = tex(`B(${n};\\ ${dez(p, 4)})`);
+    kz.innerHTML = `<span>${tex("\\mu =")} <b>${fmtZ(mu, 2)}</b></span><span>${tex("\\sigma \\approx")} <b>${fmtZ(sg, 2)}</b></span>`;
+    const w = verteilung(n, p);
+    const [lo, hi] = bereichK(n, p);
+    const ymax = Math.max(...w.slice(lo, hi + 1)) * 1.12;
+    const s = skala(lo - 0.5, hi + 0.5, 0, ymax);
+    const el = zeichenflaeche(svg);
+    const yt = ticks(0, ymax, 4);
+    const xt = ticks(lo, hi, 7).filter((k) => Number.isInteger(k));
+    achsen(el, s, xt, yt, (k) => (rel ? fmtZ(k / n, 3) : k), (y) => fmtZ(y, 3), rel ? "h = k/n" : "k", "");
+    const f = rel ? n : 1;
+    const band = z.band ? [z.band[0] * f, z.band[1] * f] : null;
+    if (band) el("rect", { x: Math.max(GL, s.x(band[0])), y: GT, width: Math.max(0, Math.min(GR, s.x(band[1])) - Math.max(GL, s.x(band[0]))), height: GB - GT, class: "band" });
+    const bw = (GR - GL) / (hi - lo + 1);
+    for (let k = lo; k <= hi; k++) {
+      const h = s.y(0) - s.y(w[k]);
+      let kl = "b";
+      if (z.markiere && k >= z.markiere[0] && k <= z.markiere[1]) kl += " an";
+      else if (band && k >= band[0] && k <= band[1]) kl += " innen";
+      const r = el("rect", { x: s.x(k) - bw * 0.42, y: s.y(w[k]), width: Math.max(0.7, bw * 0.84), height: Math.max(0, h), class: kl });
+      r.dataset.k = k;
+    }
+    if (z.normal || cfg.normal) {
+      const pk = [];
+      for (let i = 0; i <= 160; i++) { const x = lo - 0.5 + ((hi - lo + 1) * i) / 160; pk.push([s.x(x), s.y(Math.min(ymax, N.phi(x, mu, sg)))]); }
+      el("path", { d: pfad(pk), class: "kurve2" });
+    }
+    el("line", { x1: s.x(mu), x2: s.x(mu), y1: GT - 2, y2: GB, class: "mu" });
+    el("text", { x: s.x(mu) + 4, y: GT + 8, class: "mutext" }, "μ");
+    const lg = [];
+    if (band) lg.push(["#7fae99", "im Intervall"]);
+    if (z.markiere) lg.push(["#e2653f", "markiert"]);
+    if (z.normal || cfg.normal) lg.push(["#e2653f", "Glockenkurve φ"]);
+    legende(lg);
+    svg.onpointermove = svg.onpointerdown = (ev) => {
+      const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+      const loc = pt.matrixTransform(svg.getScreenCTM().inverse());
+      const k = Math.round(lo - 0.5 + ((loc.x - GL) / (GR - GL)) * (hi - lo + 1) - 0.5);
+      if (k >= lo && k <= hi) hinfo.textContent = `k = ${k}${rel ? ` (h = ${fmtZ(k / n, 3)})` : ""}:  P(X = ${k}) = ${fmt(w[k])}` + (z.normal || cfg.normal ? `   ·   φ(${k}) = ${fmt(N.phi(k, mu, sg))}` : "");
+    };
+    svg.onpointerleave = () => { hinfo.textContent = ""; };
+    let text = z.text;
+    if (text === undefined && band) {
+      const P = summe(w, band[0], band[1]);
+      text = `Im Intervall: ${tex(`P \\approx ${dez(P, 4)}`)}`;
+    }
+    setzeText(text);
+  }
+
+  /* ── Glockenkurve oder Verteilungsfunktion ── */
+  function normal() {
+    const { mu, s: sg } = cfg;
+    const vf = cfg.modus === "vf";
+    titel.innerHTML = cfg.titel || tex(`\\mu = ${dez(mu, 2)},\\ \\sigma = ${dez(sg, 2)}`);
+    kz.innerHTML = "";
+    const x0 = cfg.x0 ?? mu - 3.8 * sg, x1 = cfg.x1 ?? mu + 3.8 * sg;
+    const ymax = vf ? 1.04 : (cfg.ymax ?? Math.max(N.phi(mu, mu, sg), cfg.zweite ? N.phi(0, 0, cfg.zweite.s) : 0) * 1.15);
+    const s = skala(x0, x1, 0, ymax);
+    const el = zeichenflaeche(svg);
+    const yt = vf ? [0, 0.2, 0.4, 0.6, 0.8, 1] : ticks(0, ymax, 4);
+    const xt = cfg.xticks || [-3, -2, -1, 0, 1, 2, 3].map((k) => mu + k * sg).filter((x) => x >= x0 && x <= x1);
+    achsen(el, s, xt, yt, (x) => fmtZ(Math.round(x * 100) / 100, 2), (y) => fmtZ(y, vf ? 1 : 3), "x", vf ? "Φ(x)" : "φ(x)");
+    if (vf && cfg.gitter) for (let y = 0.1; y < 1; y += 0.1) el("line", { x1: GL, x2: GR, y1: s.y(y), y2: s.y(y), class: "gitter" });
+    if (vf && cfg.gitter) for (const x of ticks(x0, x1, 14)) el("line", { x1: s.x(x), x2: s.x(x), y1: GT, y2: GB, class: "gitter" });
+    // Balken der Binomialverteilung darunter
+    if (cfg.binom && !vf) {
+      const w = verteilung(cfg.binom.n, cfg.binom.p);
+      for (let k = Math.ceil(x0); k <= x1; k++) {
+        if (k < 0 || k > cfg.binom.n) continue;
+        const bw = s.x(k + 0.5) - s.x(k - 0.5);
+        el("rect", { x: s.x(k - 0.5) + bw * 0.08, y: s.y(Math.min(ymax, w[k])), width: Math.max(0.7, bw * 0.84), height: s.y(0) - s.y(Math.min(ymax, w[k])), class: "b" });
+      }
+    }
+    const f = vf ? (x) => N.Phi(x, mu, sg) : (x) => N.phi(x, mu, sg);
+    // Fläche
+    if (!vf && z.a !== undefined) {
+      const a = Math.max(x0, z.a), b = Math.min(x1, z.b ?? Infinity);
+      if (b > a) {
+        const pk = [[s.x(a), s.y(0)]];
+        for (let i = 0; i <= 120; i++) { const x = a + ((b - a) * i) / 120; pk.push([s.x(x), s.y(f(x))]); }
+        pk.push([s.x(b), s.y(0)]);
+        el("path", { d: pfad(pk) + "Z", class: "flaeche" });
+      }
+    }
+    if (!vf && z.a2 !== undefined) {
+      const a = Math.max(x0, z.a2), b = Math.min(x1, z.b2 ?? Infinity);
+      if (b > a) {
+        const pk = [[s.x(a), s.y(0)]];
+        for (let i = 0; i <= 120; i++) { const x = a + ((b - a) * i) / 120; pk.push([s.x(x), s.y(f(x))]); }
+        pk.push([s.x(b), s.y(0)]);
+        el("path", { d: pfad(pk) + "Z", class: "flaeche2" });
+      }
+    }
+    const pk = [];
+    for (let i = 0; i <= 200; i++) { const x = x0 + ((x1 - x0) * i) / 200; pk.push([s.x(x), s.y(Math.min(ymax, f(x)))]); }
+    el("path", { d: pfad(pk), class: "kurve" });
+    if (cfg.zweite) { // zweite Kurve, z. B. nach dem Verstellen
+      const g = vf ? (x) => N.Phi(x, cfg.zweite.mu, cfg.zweite.s) : (x) => N.phi(x, cfg.zweite.mu, cfg.zweite.s);
+      const pk2 = [];
+      for (let i = 0; i <= 200; i++) { const x = x0 + ((x1 - x0) * i) / 200; pk2.push([s.x(x), s.y(Math.min(ymax, g(x)))]); }
+      el("path", { d: pfad(pk2), class: "kurve2", "stroke-dasharray": "5 4" });
+    }
+    if (!vf && !cfg.versteckeMu) {
+      el("line", { x1: s.x(mu), x2: s.x(mu), y1: GT - 2, y2: GB, class: "mu" });
+      el("text", { x: s.x(mu) + 4, y: GT + 8, class: "mutext" }, "μ");
+    }
+    if (!vf && (z.wende || cfg.wende)) for (const x of [mu - sg, mu + sg]) el("circle", { cx: s.x(x), cy: s.y(f(x)), r: 4.5, class: "wende" });
+    if (vf && z.punkte) for (const x of z.punkte) {
+      const y = f(x);
+      el("line", { x1: s.x(x), x2: s.x(x), y1: s.y(0), y2: s.y(y), class: "hilfe" });
+      el("line", { x1: GL, x2: s.x(x), y1: s.y(y), y2: s.y(y), class: "hilfe" });
+      el("circle", { cx: s.x(x), cy: s.y(y), r: 4, class: "punkt" });
+    }
+    for (const l of z.linien || []) {
+      el("line", { x1: s.x(l.x), x2: s.x(l.x), y1: GT, y2: GB, class: "hilfe" });
+      if (l.text) el("text", { x: s.x(l.x), y: GT - 4, "text-anchor": "middle", class: "marke" }, l.text);
+    }
+    const lg = [];
+    if (cfg.binom && !vf) lg.push(["#c9d6e8", "Binomialverteilung"]);
+    lg.push(["#3f6fae", vf ? "Verteilungsfunktion Φ" : "Dichte φ"]);
+    if (cfg.zweite) lg.push(["#e2653f", cfg.zweite.name || "zweite Verteilung"]);
+    if (!vf && z.a !== undefined) lg.push(["rgba(226,101,63,.45)", "Fläche = Wahrscheinlichkeit"]);
+    if (!vf && (z.wende || cfg.wende)) lg.push(["#f0b429", "Wendestellen"]);
+    legende(lg);
+    svg.onpointermove = svg.onpointerdown = (ev) => {
+      const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+      const loc = pt.matrixTransform(svg.getScreenCTM().inverse());
+      const x = x0 + ((loc.x - GL) / (GR - GL)) * (x1 - x0);
+      if (x >= x0 && x <= x1 && !cfg.keinHover) hinfo.textContent = `x = ${fmtZ(x, 2)}:  ${vf ? "Φ" : "φ"}(x) = ${fmt(f(x))}`;
+    };
+    svg.onpointerleave = () => { hinfo.textContent = ""; };
+    let text = z.text;
+    if (text === undefined && !vf && z.a !== undefined) {
+      const P = N.Phi(z.b ?? Infinity, mu, sg) - N.Phi(z.a, mu, sg);
+      text = `Rote Fläche: ${tex(`P \\approx ${dez(P, 4)}`)}`;
+    }
+    setzeText(text);
+  }
+
+  /* ── Konfidenzellipse (Trichter) ── */
+  function ellipse() {
+    const { n, c } = cfg;
+    const [lo, hi] = cfg.fenster || [0, 1];
+    titel.innerHTML = tex(`n = ${n},\\ c = ${dez(c, 2)}`);
+    kz.innerHTML = "";
+    const s = skala(lo, hi, lo, hi);
+    const el = zeichenflaeche(svg);
+    const t = ticks(lo, hi, 5);
+    achsen(el, s, t, t, (x) => fmtZ(x, 2), (y) => fmtZ(y, 2), "p", "h");
+    const oben = [], unten = [];
+    for (let i = 0; i <= 240; i++) {
+      const p = i / 240;
+      const w = c * Math.sqrt((p * (1 - p)) / n);
+      oben.push([p, p + w]); unten.push([p, p - w]);
+    }
+    const clip = (pk) => pk.filter(([p, h]) => p >= lo - 1e-9 && p <= hi + 1e-9).map(([p, h]) => [s.x(p), s.y(Math.max(lo, Math.min(hi, h)))]);
+    const o = clip(oben), u = clip(unten).reverse();
+    el("path", { d: pfad(o.concat(u)) + "Z", class: "trichter" });
+    el("line", { x1: s.x(lo), y1: s.y(lo), x2: s.x(hi), y2: s.y(hi), class: "gitter", "stroke-dasharray": "3 3" });
+    const lg = [["#3d8f6f", "Rand: h = p ± c·√(p(1−p)/n)"]];
+    const teile = [];
+    if (z.p !== undefined) for (const p of [].concat(z.p)) {
+      const [a, b] = prognose(p, n, c);
+      el("line", { x1: s.x(p), x2: s.x(p), y1: s.y(lo), y2: s.y(Math.min(hi, b)), class: "vlinie" });
+      el("line", { x1: s.x(lo) + 3, x2: s.x(lo) + 3, y1: s.y(Math.max(lo, a)), y2: s.y(Math.min(hi, b)), class: "intervall blau" });
+      for (const y of [a, b]) if (y >= lo && y <= hi) el("line", { x1: s.x(lo), x2: s.x(p), y1: s.y(y), y2: s.y(y), class: "hilfe" });
+      if (z.textAuto !== false) teile.push(`Prognoseintervall für \\(p = ${dez(p, 3)}\\): \\([${dez(a, 4)};\\ ${dez(b, 4)}]\\)`);
+    }
+    if (z.p !== undefined) lg.push(["#3f6fae", "Prognoseintervall (senkrecht)"]);
+    if (z.h !== undefined) {
+      const [a, b] = konfidenz(z.h, n, c);
+      el("line", { x1: s.x(lo), x2: s.x(Math.min(hi, b)), y1: s.y(z.h), y2: s.y(z.h), class: "hlinie" });
+      for (const x of [a, b]) if (x >= lo && x <= hi) {
+        el("line", { x1: s.x(x), x2: s.x(x), y1: s.y(z.h), y2: s.y(lo), class: "hilfe" });
+        el("circle", { cx: s.x(x), cy: s.y(z.h), r: 4, class: "punkt" });
+      }
+      el("line", { x1: s.x(Math.max(lo, a)), x2: s.x(Math.min(hi, b)), y1: s.y(lo) - 3, y2: s.y(lo) - 3, class: "intervall rot" });
+      lg.push(["#e2653f", "Konfidenzintervall (waagerecht)"]);
+      if (z.textAuto !== false) {
+        teile.push(`Konfidenzintervall für \\(h = ${dez(z.h, 3)}\\): \\([${dez(a, 4)};\\ ${dez(b, 4)}]\\)`);
+        if (z.naeherung) { const [na, nb] = naeherung(z.h, n, c); teile.push(`Näherung: \\([${dez(na, 4)};\\ ${dez(nb, 4)}]\\)`); }
+      }
+    }
+    legende(lg);
+    svg.onpointermove = svg.onpointerdown = null;
+    setzeText(z.text !== undefined ? z.text : teile.join("<br>"));
+  }
+
+  /* ── halbe Breite in Abhängigkeit von n ── */
+  function breite() {
+    const { c } = cfg, p = cfg.p ?? 0.5, nmax = cfg.nmax || 1500;
+    titel.innerHTML = tex(`d(n) = ${dez(c, 2)}\\cdot\\sqrt{\\tfrac{${dez(p, 2)}\\cdot ${dez(1 - p, 2)}}{n}}`);
+    kz.innerHTML = "";
+    const d = (n) => c * Math.sqrt((p * (1 - p)) / n);
+    const ymax = cfg.ymax || 0.2;
+    const s = skala(0, nmax, 0, ymax);
+    const el = zeichenflaeche(svg);
+    achsen(el, s, ticks(0, nmax, 5), ticks(0, ymax, 4), (x) => x, (y) => fmtZ(y, 3), "n", "halbe Breite d");
+    const pk = [];
+    for (let i = 1; i <= 300; i++) { const n = (nmax * i) / 300; if (d(n) <= ymax) pk.push([s.x(n), s.y(d(n))]); }
+    el("path", { d: pfad(pk), class: "kurve" });
+    if (z.d !== undefined) {
+      el("line", { x1: GL, x2: GR, y1: s.y(z.d), y2: s.y(z.d), class: "hlinie" });
+      const ng = (c * c * p * (1 - p)) / (z.d * z.d);
+      if (ng <= nmax) {
+        el("line", { x1: s.x(ng), x2: s.x(ng), y1: s.y(z.d), y2: GB, class: "hilfe" });
+        el("circle", { cx: s.x(ng), cy: s.y(z.d), r: 4, class: "punkt" });
+      }
+    }
+    if (z.n !== undefined && z.n <= nmax) el("circle", { cx: s.x(z.n), cy: s.y(d(z.n)), r: 4.5, class: "wende" });
+    legende([["#3f6fae", "halbe Breite des Intervalls"], ...(z.d !== undefined ? [["#e2653f", "gewünschte halbe Breite"]] : [])]);
+    svg.onpointermove = svg.onpointerdown = (ev) => {
+      const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+      const loc = pt.matrixTransform(svg.getScreenCTM().inverse());
+      const n = Math.round(((loc.x - GL) / (GR - GL)) * nmax);
+      if (n >= 1 && n <= nmax) hinfo.textContent = `n = ${n}:  d = ${fmt(d(n))}`;
+    };
+    svg.onpointerleave = () => { hinfo.textContent = ""; };
+    setzeText(z.text);
+  }
+
+  /* ── zwei Prognoseintervalle nebeneinander ── */
+  function zwei() {
+    const { p1, p2, n, c } = cfg;
+    titel.innerHTML = tex(`n = ${n}`);
+    kz.innerHTML = "";
+    const w = (p) => (cfg.faust ? c / (2 * Math.sqrt(n)) : c * Math.sqrt((p * (1 - p)) / n));
+    const [lo, hi] = cfg.fenster || [0, 0.45];
+    const s1 = Math.sqrt((p1 * (1 - p1)) / n), s2 = Math.sqrt((p2 * (1 - p2)) / n);
+    const ymax = N.phi(0, 0, Math.min(s1, s2)) * 1.12;
+    const s = skala(lo, hi, 0, ymax);
+    const el = zeichenflaeche(svg);
+    achsen(el, s, ticks(lo, hi, 6), [0], (x) => fmtZ(x, 2), () => "", "h", "");
+    const kurve = (p, sg, kl, flkl) => {
+      const a = p - w(p), b = p + w(p);
+      const pf = [[s.x(Math.max(lo, a)), s.y(0)]];
+      for (let i = 0; i <= 80; i++) { const x = Math.max(lo, a) + ((Math.min(hi, b) - Math.max(lo, a)) * i) / 80; pf.push([s.x(x), s.y(N.phi(x, p, sg))]); }
+      pf.push([s.x(Math.min(hi, b)), s.y(0)]);
+      el("path", { d: pfad(pf) + "Z", class: flkl });
+      const pk = [];
+      for (let i = 0; i <= 200; i++) { const x = lo + ((hi - lo) * i) / 200; pk.push([s.x(x), s.y(Math.min(ymax, N.phi(x, p, sg)))]); }
+      el("path", { d: pfad(pk), class: kl });
+      return [a, b];
+    };
+    const [a1, b1] = kurve(p1, s1, "kurve", "flaeche2");
+    const [a2, b2] = kurve(p2, s2, "kurve2", "flaeche");
+    const getrennt = b1 < a2;
+    legende([["#3f6fae", `p₁ = ${fmtZ(p1, 3)}`], ["#e2653f", `p₂ = ${fmtZ(p2, 3)}`]]);
+    svg.onpointermove = svg.onpointerdown = null;
+    setzeText(z.text !== undefined ? z.text : `Intervalle: \\([${dez(a1, 3)};\\ ${dez(b1, 3)}]\\) und \\([${dez(a2, 3)};\\ ${dez(b2, 3)}]\\)<br><b style="color:${getrennt ? "var(--gruen)" : "var(--rot)"}">${getrennt ? "Die Intervalle sind getrennt." : "Die Intervalle überlappen sich."}</b>`);
+  }
+
+  const MALER = { binom, normal, ellipse, breite, zwei };
+  function zeichnen() { MALER[cfg.typ](); }
+  zeichnen();
+  return {
+    setze(teil) { Object.assign(cfg, teil); zeichnen(); },
+    zeige(neu) { z = neu || {}; if (z.cfg) Object.assign(cfg, z.cfg); zeichnen(); },
+    cfg,
+  };
+}
+
+/* ───────── Erklärkapitel ─────────
+   regler: {name, label, min, max, schritt, wert, d (Nachkommastellen)}
+   wahlC: true → Knöpfe für c
+   male(werte, grafik) → zeichnet nach jeder Änderung                     */
+const t = String.raw;
+const KAPITEL = [
+  {
+    nr: "K1",
+    titel: "Prognoseintervall: Wo landet die Trefferzahl?",
+    text: t`
+      <p>Ein Glücksrad zeigt mit der Wahrscheinlichkeit \(p\) Rot. Du drehst \(n\)-mal. Die Anzahl \(X\) der roten Ergebnisse ist binomialverteilt. Sie schwankt um den Erwartungswert \(\mu = n\cdot p\).</p>
+      <p>Das Prognoseintervall ist ein Bereich um \(\mu\), in dem \(X\) mit einer gewählten Sicherheit liegt. Seine halbe Breite ist ein Vielfaches \(c\) der Standardabweichung \(\sigma\).</p>
+      <div class="merke"><b>Merke</b>\([\mu - c\cdot\sigma;\ \mu + c\cdot\sigma]\) mit \(\sigma = \sqrt{n p (1-p)}\). Für \(c = 2\) liegt \(X\) mit etwa 95,4 % darin.</div>
+      <p>Teilt man durch \(n\), erhält man das Intervall für die relative Häufigkeit \(h = \frac{X}{n}\). Schiebe \(n\) nach rechts: Das Intervall für \(X\) wird breiter, das für \(h\) schmaler.</p>`,
+    grafik: { typ: "binom", n: 100, p: 0.3 },
+    regler: [
+      { name: "n", label: "n", min: 20, max: 800, schritt: 10, wert: 100, d: 0 },
+      { name: "p", label: "p", min: 0.05, max: 0.95, schritt: 0.01, wert: 0.3, d: 2 },
+    ],
+    wahlC: 2,
+    male(w, g) {
+      const mu = w.n * w.p, sg = Math.sqrt(w.n * w.p * (1 - w.p));
+      const a = mu - w.c * sg, b = mu + w.c * sg;
+      g.setze({ n: w.n, p: w.p, rel: w.rel });
+      const P = summe(verteilung(w.n, w.p), a, b);
+      const ha = a / w.n, hb = b / w.n;
+      g.zeige({
+        band: w.rel ? [ha, hb] : [a, b],
+        text: (w.rel ? t`Für \(h\): \([${dez(ha, 4)};\ ${dez(hb, 4)}]\)` : t`Für \(X\): \([${dez(a, 2)};\ ${dez(b, 2)}]\)`) + t`<br>Darin liegen tatsächlich \(${dez(P * 100, 1)}\,\%\). Die Tabelle sagt ${C_PROZENT[w.c]}.`,
+      });
+    },
+    relSchalter: true,
+    check: {
+      frage: t`Stelle \(n = 400\), \(p = 0{,}5\) und \(c = 2\) ein. Wie lautet die obere Grenze des Prognoseintervalls für die Anzahl \(X\)?`,
+      erg: 220, tol: 0.01,
+      loesung: [t`\mu = 400\cdot 0{,}5 = 200,\quad \sigma = \sqrt{400\cdot 0{,}5\cdot 0{,}5} = 10`, t`\mu + 2\sigma = 200 + 20 = 220`],
+    },
+  },
+  {
+    nr: "K2",
+    titel: "Konfidenzintervall: Von h zurück auf p",
+    text: t`
+      <p>Jetzt ist es umgekehrt. Du kennst \(p\) nicht, aber du hast in einer Stichprobe die relative Häufigkeit \(h\) gemessen. Welche Werte von \(p\) passen dazu?</p>
+      <p>Die Grafik zeigt alle Prognoseintervalle auf einmal. Zu jedem \(p\) auf der waagerechten Achse gehört senkrecht darüber ein Prognoseintervall für \(h\). Die grüne Fläche ist die Konfidenzellipse.</p>
+      <p>Die rote Linie liegt auf der Höhe deines gemessenen \(h\). Wo sie in der Ellipse liegt, passen \(p\) und \(h\) zusammen. Diese \(p\)-Werte bilden das Konfidenzintervall.</p>
+      <div class="merke"><b>Merke</b>Die Grenzen sind die Schnittpunkte der roten Linie mit dem Rand. Man berechnet sie aus \((h - p)^2 = c^2\cdot\frac{p(1-p)}{n}\). Das ist eine quadratische Gleichung für \(p\).</div>
+      <p>Die Näherung \(h \pm c\sqrt{\frac{h(1-h)}{n}}\) setzt \(h\) statt \(p\) unter die Wurzel. Bei großem \(n\) ist sie fast gleich.</p>`,
+    grafik: { typ: "ellipse", n: 200, c: 2 },
+    regler: [
+      { name: "n", label: "n", min: 10, max: 1000, schritt: 10, wert: 200, d: 0 },
+      { name: "h", label: "h", min: 0.02, max: 0.98, schritt: 0.01, wert: 0.6, d: 2 },
+    ],
+    wahlC: 2,
+    male(w, g) { g.setze({ n: w.n, c: w.c }); g.zeige({ h: w.h, naeherung: true }); },
+    check: {
+      frage: t`Stelle \(n = 100\), \(h = 0{,}36\) und \(c = 2\) ein. Wie groß ist die untere Grenze des Konfidenzintervalls (vier Nachkommastellen)?`,
+      erg: 0.2711, tol: 0.0003,
+      loesung: [
+        t`(0{,}36 - p)^2 = 4\cdot\frac{p(1-p)}{100}`,
+        t`0{,}1296 - 0{,}72p + p^2 = 0{,}04p - 0{,}04p^2`,
+        t`1{,}04p^2 - 0{,}76p + 0{,}1296 = 0`,
+        t`p_{1} \approx 0{,}2711,\quad p_2 \approx 0{,}4597`,
+        t`p:Die Näherung gibt \([0{,}264;\ 0{,}456]\), also fast dasselbe.`,
+      ],
+    },
+  },
+  {
+    nr: "K3",
+    titel: "Stichprobenumfang: Wie viele muss ich fragen?",
+    text: t`
+      <p>Ein Umfrageinstitut will ein Ergebnis auf \(\pm 3\) Prozentpunkte genau angeben. Die halbe Breite des Intervalls soll also höchstens \(d = 0{,}03\) sein.</p>
+      <p>Die halbe Breite ist \(c\sqrt{\frac{p(1-p)}{n}}\). Sie wird kleiner, wenn \(n\) wächst, aber nur mit \(\sqrt n\). Für die halbe Breite braucht man viermal so viele Befragte.</p>
+      <div class="merke"><b>Merke</b>Der Term \(p(1-p)\) ist höchstens \(\frac14\) (bei \(p = 0{,}5\)). Ohne Vorwissen rechnet man deshalb mit dem schlimmsten Fall: \(n \ge \dfrac{c^2}{4d^2}\).</div>`,
+    grafik: { typ: "breite", c: 2, p: 0.5, nmax: 1500, ymax: 0.15 },
+    regler: [
+      { name: "d", label: "d", min: 0.01, max: 0.1, schritt: 0.005, wert: 0.03, d: 3 },
+      { name: "p", label: "p", min: 0.05, max: 0.5, schritt: 0.05, wert: 0.5, d: 2 },
+    ],
+    wahlC: 2,
+    male(w, g) {
+      g.setze({ c: w.c, p: w.p });
+      const n = (w.c * w.c * w.p * (1 - w.p)) / (w.d * w.d);
+      g.zeige({ d: w.d, text: t`Nötig: \(n \ge ${dez(n, 1)}\), also mindestens \(${Math.ceil(n - 1e-9)}\) Befragte.` });
+    },
+    check: {
+      frage: t`Die halbe Breite soll bei \(c = 2\) höchstens \(0{,}04\) sein, über \(p\) weißt du nichts. Wie viele Personen musst du mindestens befragen?`,
+      erg: 625, ganzzahl: true,
+      loesung: [t`n \ge \frac{c^2}{4d^2} = \frac{4}{4\cdot 0{,}04^2} = \frac{1}{0{,}0016} = 625`],
+    },
+  },
+  {
+    nr: "K4",
+    titel: "Normalverteilung: Wahrscheinlichkeit als Fläche",
+    text: t`
+      <p>Körpergrößen, Füllmengen oder Laufzeiten können jeden Wert annehmen, nicht nur ganze Zahlen. Für solche Größen gibt es kein Histogramm mit Säulen. An seine Stelle tritt eine glatte Kurve, die Glockenkurve \(\varphi_{\mu;\sigma}\).</p>
+      <p>Die Wahrscheinlichkeit für einen Bereich ist die Fläche unter der Kurve. Die ganze Fläche ist 1.</p>
+      <div class="merke"><b>Merke</b>\(P(a \le X \le b) = \displaystyle\int_a^b \varphi_{\mu;\sigma}(x)\,dx = \Phi_{\mu;\sigma}(b) - \Phi_{\mu;\sigma}(a)\). Der Hochpunkt liegt bei \(\mu\), die Wendestellen bei \(\mu \pm \sigma\).</div>
+      <p>Ein größeres \(\sigma\) macht die Glocke breiter und flacher. Schalte oben auf \(\Phi\) um: Die Verteilungsfunktion zeigt die Fläche links von \(x\). Sie steigt von 0 auf 1 und hat bei \(\mu\) den Wert 0,5.</p>`,
+    grafik: { typ: "normal", mu: 1, s: 0.5, x0: -2, x1: 4, ymax: 1.7, umschalter: true, wende: true, xticks: [-2, -1, 0, 1, 2, 3, 4] },
+    regler: [
+      { name: "mu", label: "\\mu", min: -1, max: 3, schritt: 0.1, wert: 1, d: 1 },
+      { name: "s", label: "\\sigma", min: 0.25, max: 1.5, schritt: 0.05, wert: 0.5, d: 2 },
+      { name: "a", label: "a", min: -2, max: 4, schritt: 0.1, wert: 0.5, d: 1 },
+      { name: "b", label: "b", min: -2, max: 4, schritt: 0.1, wert: 1.5, d: 1 },
+    ],
+    male(w, g) {
+      g.setze({ mu: w.mu, s: w.s });
+      const a = Math.min(w.a, w.b), b = Math.max(w.a, w.b);
+      const P = N.Phi(b, w.mu, w.s) - N.Phi(a, w.mu, w.s);
+      g.zeige({ a, b, punkte: [a, b], text: t`\(P(${dez(a, 1)} \le X \le ${dez(b, 1)}) \approx ${dez(P, 4)}\)<br>Wendestellen bei \(${dez(w.mu - w.s, 2)}\) und \(${dez(w.mu + w.s, 2)}\)` });
+    },
+    check: {
+      frage: t`Stelle \(\mu = 1\) und \(\sigma = 0{,}5\) ein. Bei welchem \(x > \mu\) liegt die Wendestelle? Wie groß ist dann \(P(0{,}7 \le X \le 1)\)? Gib die Wahrscheinlichkeit ein.`,
+      erg: 0.2257, tol: 0.0006,
+      loesung: [t`p:Die Wendestellen liegen bei \(\mu \pm \sigma\), also bei \(0{,}5\) und \(1{,}5\).`, t`P(0{,}7 \le X \le 1) = \Phi_{1;0{,}5}(1) - \Phi_{1;0{,}5}(0{,}7) \approx 0{,}5 - 0{,}2743 = 0{,}2257`],
+    },
+  },
+  {
+    nr: "K5",
+    titel: "Glockenkurve über dem Histogramm",
+    text: t`
+      <p>Zeichnet man über das Histogramm einer Binomialverteilung die Glockenkurve mit demselben \(\mu = np\) und \(\sigma = \sqrt{np(1-p)}\), dann passt sie fast genau auf die Säulen.</p>
+      <p>Jede Säule hat die Breite 1. Ihre Fläche ist also so groß wie ihre Höhe \(P(X = k)\). Deshalb gilt \(P(X = k) \approx \varphi_{\mu;\sigma}(k)\).</p>
+      <div class="merke"><b>Merke</b>Die Näherung ist gut, wenn \(\sigma > 3\) ist (Laplace-Bedingung). Bei kleinem \(n\) oder \(p\) nahe 0 oder 1 ist das Histogramm schief und die Glocke passt schlecht.</div>
+      <p>Probiere \(n = 50\) und \(p = 0{,}4\). Dann ist \(\mu = 20\) und \(\sigma = \sqrt{12} \approx 3{,}46\).</p>`,
+    grafik: { typ: "binom", n: 50, p: 0.4, normal: true },
+    regler: [
+      { name: "n", label: "n", min: 5, max: 300, schritt: 1, wert: 50, d: 0 },
+      { name: "p", label: "p", min: 0.02, max: 0.98, schritt: 0.01, wert: 0.4, d: 2 },
+    ],
+    male(w, g) {
+      g.setze({ n: w.n, p: w.p });
+      const sg = Math.sqrt(w.n * w.p * (1 - w.p));
+      g.zeige({ text: t`\(\sigma \approx ${dez(sg, 2)}\): ${sg > 3 ? '<b style="color:var(--gruen)">Laplace-Bedingung erfüllt.</b>' : '<b style="color:var(--rot)">Laplace-Bedingung nicht erfüllt.</b>'}` });
+    },
+    check: {
+      frage: t`Für \(n = 50\), \(p = 0{,}4\) ist \(\mu = 20\). Berechne den Näherungswert \(\varphi_{20;\sqrt{12}}(20)\) für \(P(X = 20)\).`,
+      erg: 0.1152, tol: 0.0006,
+      loesung: [t`\varphi_{20;\sqrt{12}}(20) = \frac{1}{\sqrt{12}\cdot\sqrt{2\pi}} \approx 0{,}1152`, t`p:Genau ist \(P(X=20) = B_{50;0{,}4}(20) \approx 0{,}1146\). Der Unterschied ist klein.`],
+    },
+  },
+];
+
+/* ───────── Aufgaben ─────────  Alle Zahlen mit _planung/rechnen.py nachgerechnet.
+   stufe: 1 Prognose und Konfidenz, 2 Normalverteilung, 3 Klausurtraining (teil: "A" ohne, "B" mit Hilfsmitteln)
+   grafik: Konfiguration für baueGrafik; regler: {name, min, max, schritt} → Regler unter der Grafik
+   spaet: true → Grafik erst mit der ersten geöffneten Musterlösung
+   werte: {titel, zeilen: [[TeX, Wert]], hinweis} → Tabelle über der Grafik
+   Teil: frage, erg/tol/ganzzahl → Prüfen; frei: true → Textfeld mit Musterantwort und check (Checkliste)
+         zeige → Grafik-Zustand; tipp; loesung (Zeilen: TeX oder "p:" Text)                           */
+const AUFGABEN = [
+  // ───────────── Stufe 1: Prognose und Konfidenz ─────────────
+  {
+    nr: 1, stufe: 1, bild: "01-gluecksrad",
+    titel: "Das Glücksrad am Schulfest",
+    text: t`Beim Glücksrad der 10b ist der rote Sektor 30 % des Rades. Am Nachmittag wird es 200-mal gedreht. \(X\) ist die Anzahl der Drehungen, die auf Rot enden.`,
+    grafik: { typ: "binom", n: 200, p: 0.3 },
+    teile: [
+      {
+        frage: t`Berechne \(\mu\) und \(\sigma\). Gib \(\sigma\) ein (zwei Nachkommastellen).`,
+        erg: 6.4807, tol: 0.006,
+        loesung: [t`\mu = n\cdot p = 200\cdot 0{,}3 = 60`, t`\sigma = \sqrt{n\cdot p\cdot(1-p)} = \sqrt{200\cdot 0{,}3\cdot 0{,}7} = \sqrt{42} \approx 6{,}48`],
+      },
+      {
+        frage: t`Bestimme das Prognoseintervall für \(X\) zur Sicherheit 95 %. Gib die untere Grenze ein.`,
+        erg: 47.2977, tol: 0.006,
+        zeige: { band: [47.2977, 72.7023] },
+        tipp: t`Zu 95 % gehört \(c = 1{,}96\).`,
+        loesung: [
+          t`[\mu - 1{,}96\,\sigma;\ \mu + 1{,}96\,\sigma] = [60 - 1{,}96\cdot 6{,}48;\ 60 + 1{,}96\cdot 6{,}48] \approx [47{,}30;\ 72{,}70]`,
+          t`p:Mit etwa 95 % Wahrscheinlichkeit endet das Rad zwischen 48- und 72-mal auf Rot.`,
+        ],
+      },
+      {
+        frage: t`Am Abend zählt die Klasse 78-mal Rot. Was folgt daraus?`,
+        frei: true,
+        zeige: { band: [47.2977, 72.7023], markiere: [78, 78] },
+        loesung: [t`p:78 liegt außerhalb des 95-%-Prognoseintervalls \([47{,}30;\ 72{,}70]\). So ein Ergebnis kommt bei \(p = 0{,}3\) selten vor.`, t`p:Das spricht dafür, dass Rot in Wirklichkeit häufiger kommt, zum Beispiel weil das Rad schief hängt. Beweisen kann man es nicht: Auch bei \(p = 0{,}3\) ist 78 möglich, nur unwahrscheinlich.`],
+        check: [t`78 liegt nicht im Prognoseintervall`, t`Folgerung: \(p = 0{,}3\) ist fraglich`, t`kein Beweis, nur unwahrscheinlich`],
+      },
+    ],
+  },
+  {
+    nr: 2, stufe: 1, bild: "02-linkshaender",
+    titel: "Linkshänder an der Schule",
+    text: t`Etwa 12 % aller Menschen schreiben mit links. An einer Schule gibt es 400 Schülerinnen und Schüler. \(h\) ist der Anteil der Linkshänder unter ihnen.`,
+    grafik: { typ: "binom", n: 400, p: 0.12, rel: true },
+    teile: [
+      {
+        frage: t`Bestimme das Prognoseintervall für \(h\) zur Sicherheit 90 %. Gib die obere Grenze ein (vier Nachkommastellen).`,
+        erg: 0.146647, tol: 0.0003,
+        zeige: { band: [0.093353, 0.146647] },
+        tipp: t`Zu 90 % gehört \(c = 1{,}64\). Für \(h\) teilt man \(p(1-p)\) unter der Wurzel durch \(n\).`,
+        loesung: [
+          t`p \pm c\sqrt{\frac{p(1-p)}{n}} = 0{,}12 \pm 1{,}64\cdot\sqrt{\frac{0{,}12\cdot 0{,}88}{400}} = 0{,}12 \pm 0{,}0266`,
+          t`[0{,}0934;\ 0{,}1466]`,
+        ],
+      },
+      {
+        frage: t`Mit der Abschätzung \(p \pm \frac{c}{2\sqrt n}\) kommt man ohne \(p(1-p)\) aus. Berechne damit die halbe Breite und erkläre, warum sie größer ist.`,
+        erg: 0.041, tol: 0.0003,
+        loesung: [
+          t`\frac{c}{2\sqrt n} = \frac{1{,}64}{2\cdot 20} = 0{,}041`,
+          t`p:Die genaue halbe Breite ist \(0{,}0266\). Die Abschätzung setzt für \(p(1-p)\) den größten möglichen Wert \(\frac14\) ein. Hier ist aber \(p(1-p) = 0{,}1056\), also viel kleiner. Die Abschätzung ist deshalb sicher, aber zu breit.`,
+        ],
+      },
+      {
+        frage: t`Wie groß muss \(n\) mindestens sein, damit das 90-%-Prognoseintervall für \(h\) höchstens 0,02 breit ist?`,
+        erg: 2841, ganzzahl: true,
+        tipp: t`Breit heißt hier: obere minus untere Grenze, also zweimal die halbe Breite.`,
+        loesung: [
+          t`2\cdot 1{,}64\cdot\sqrt{\frac{0{,}12\cdot 0{,}88}{n}} \le 0{,}02`,
+          t`\sqrt n \ge \frac{3{,}28\cdot\sqrt{0{,}1056}}{0{,}02} \approx 53{,}29 \quad\Rightarrow\quad n \ge 2840{,}2`,
+          t`p:Man braucht mindestens 2841 Personen.`,
+        ],
+      },
+    ],
+  },
+  {
+    nr: 3, stufe: 1, bild: "03-fahrrad",
+    titel: "Wer fährt täglich Rad?",
+    text: t`Eine Stadt befragt 500 zufällig ausgewählte Berufstätige. 185 von ihnen fahren täglich mit dem Rad zur Arbeit. Gesucht ist der unbekannte Anteil \(p\) in der ganzen Stadt.`,
+    grafik: { typ: "ellipse", n: 500, c: 1.96, fenster: [0.25, 0.5] },
+    teile: [
+      {
+        frage: t`Berechne die relative Häufigkeit \(h\).`,
+        erg: 0.37, tol: 0.0003,
+        zeige: { h: 0.37, textAuto: false, text: t`Die rote Linie liegt bei \(h = 0{,}37\).` },
+        loesung: [t`h = \frac{185}{500} = 0{,}37`],
+      },
+      {
+        frage: t`Bestimme das 95-%-Konfidenzintervall exakt. Gib die untere Grenze ein.`,
+        erg: 0.328822, tol: 0.0003,
+        zeige: { h: 0.37 },
+        tipp: t`Löse \((0{,}37 - p)^2 = 1{,}96^2\cdot\frac{p(1-p)}{500}\). Bring alles auf eine Seite und nutze die p-q-Formel.`,
+        loesung: [
+          t`(0{,}37 - p)^2 = \frac{3{,}8416}{500}\,p(1-p) = 0{,}0076832\,p - 0{,}0076832\,p^2`,
+          t`1{,}0076832\,p^2 - 0{,}7476832\,p + 0{,}1369 = 0`,
+          t`p^2 - 0{,}741982\,p + 0{,}135856 = 0`,
+          t`p_{1,2} = 0{,}370991 \pm \sqrt{0{,}370991^2 - 0{,}135856} \approx 0{,}370991 \pm 0{,}042170`,
+          t`p:Das Konfidenzintervall ist \([0{,}3288;\ 0{,}4132]\).`,
+        ],
+      },
+      {
+        frage: t`Gib die obere Grenze des exakten Intervalls ein.`,
+        erg: 0.413161, tol: 0.0003,
+        zeige: { h: 0.37 },
+        loesung: [t`p_2 \approx 0{,}4132`],
+      },
+      {
+        frage: t`Vergleiche mit der Näherung \(h \pm 1{,}96\sqrt{\frac{h(1-h)}{n}}\). Gib die untere Grenze der Näherung ein.`,
+        erg: 0.32768, tol: 0.0003,
+        zeige: { h: 0.37, naeherung: true },
+        loesung: [
+          t`0{,}37 \pm 1{,}96\cdot\sqrt{\frac{0{,}37\cdot 0{,}63}{500}} = 0{,}37 \pm 0{,}0423 \;\Rightarrow\; [0{,}3277;\ 0{,}4123]`,
+          t`p:Die Grenzen weichen nur in der dritten Nachkommastelle ab. Bei \(n = 500\) ist die Näherung gut.`,
+        ],
+      },
+    ],
+  },
+  {
+    nr: 4, stufe: 1, bild: "04-reissnagel",
+    titel: "Wie fällt der Reißnagel?",
+    text: t`Paul wirft einen Reißnagel 300-mal. 114-mal bleibt er mit der Spitze nach oben liegen, also \(h = 0{,}38\). Er fragt sich, ob \(p = 0{,}33\) oder \(p = 0{,}45\) dazu passt. Er arbeitet mit \(c = 2\).`,
+    grafik: { typ: "ellipse", n: 300, c: 2, fenster: [0.2, 0.6] },
+    teile: [
+      {
+        frage: t`Bestimme das Prognoseintervall für \(h\) unter der Annahme \(p = 0{,}33\). Gib die obere Grenze ein.`,
+        erg: 0.384295, tol: 0.0003,
+        zeige: { p: 0.33 },
+        loesung: [t`0{,}33 \pm 2\cdot\sqrt{\frac{0{,}33\cdot 0{,}67}{300}} = 0{,}33 \pm 0{,}0543 \;\Rightarrow\; [0{,}2757;\ 0{,}3843]`, t`p:\(h = 0{,}38\) liegt darin. Also ist \(p = 0{,}33\) mit dem Versuch verträglich.`],
+      },
+      {
+        frage: t`Bestimme das Prognoseintervall für \(p = 0{,}45\). Gib die untere Grenze ein. Ist \(p = 0{,}45\) verträglich?`,
+        erg: 0.392554, tol: 0.0003,
+        zeige: { p: [0.33, 0.45] },
+        loesung: [t`0{,}45 \pm 2\cdot\sqrt{\frac{0{,}45\cdot 0{,}55}{300}} = 0{,}45 \pm 0{,}0574 \;\Rightarrow\; [0{,}3926;\ 0{,}5074]`, t`p:\(h = 0{,}38\) liegt nicht darin. \(p = 0{,}45\) passt nicht zum Versuch.`],
+      },
+      {
+        frage: t`Erkläre an der Grafik, wie die beiden Ergebnisse mit dem Konfidenzintervall zu \(h = 0{,}38\) zusammenhängen.`,
+        frei: true,
+        zeige: { p: [0.33, 0.45], h: 0.38 },
+        loesung: [
+          t`p:Das Konfidenzintervall zu \(h = 0{,}38\) ist \([0{,}3259;\ 0{,}4373]\). Es enthält genau die \(p\), deren Prognoseintervall \(h = 0{,}38\) enthält.`,
+          t`p:In der Grafik: Die senkrechte Linie bei \(p = 0{,}33\) trifft die rote Linie innerhalb der Ellipse, die bei \(p = 0{,}45\) außerhalb. Deshalb liegt 0,33 im Konfidenzintervall und 0,45 nicht.`,
+        ],
+        check: [t`Konfidenzintervall = alle \(p\), deren Prognoseintervall \(h\) enthält`, t`0,33 liegt drin, 0,45 nicht`, t`Bezug zur Ellipse: senkrecht Prognose, waagerecht Konfidenz`],
+      },
+    ],
+  },
+  {
+    nr: 5, stufe: 1, bild: "05-umfrageinstitut",
+    titel: "Die Umfrage vor der Wahl",
+    text: t`Ein Institut will den Stimmenanteil einer Partei auf \(\pm 3\) Prozentpunkte genau schätzen. Das 95-%-Konfidenzintervall soll also eine halbe Breite von höchstens \(d = 0{,}03\) haben.`,
+    grafik: { typ: "breite", c: 1.96, p: 0.5, nmax: 1500, ymax: 0.12 },
+    teile: [
+      {
+        frage: t`Über den Anteil ist nichts bekannt. Wie viele Personen muss das Institut mindestens befragen?`,
+        erg: 1068, ganzzahl: true,
+        zeige: { d: 0.03 },
+        tipp: t`Ohne Vorwissen rechnest du mit dem größten Wert \(p(1-p) = \frac14\).`,
+        loesung: [t`1{,}96\cdot\sqrt{\frac{0{,}25}{n}} \le 0{,}03 \quad\Rightarrow\quad n \ge \left(\frac{1{,}96}{2\cdot 0{,}03}\right)^2 \approx 1067{,}1`, t`p:Mindestens 1068 Personen.`],
+      },
+      {
+        frage: t`Aus früheren Umfragen weiß man: Der Anteil liegt bei etwa 20 %. Wie viele Personen reichen jetzt?`,
+        erg: 683, ganzzahl: true,
+        zeige: { d: 0.03, cfg: { p: 0.2 } },
+        loesung: [t`n \ge \frac{1{,}96^2\cdot 0{,}2\cdot 0{,}8}{0{,}03^2} \approx 682{,}95`, t`p:Es reichen 683 Personen.`],
+      },
+      {
+        frage: t`Das Institut will doppelt so genau werden (\(\pm 1{,}5\) Prozentpunkte). Mit welchem Faktor wächst \(n\)?`,
+        erg: 4, ganzzahl: true,
+        zeige: { d: 0.015, cfg: { p: 0.5 } },
+        loesung: [t`n \ge \frac{c^2}{4d^2}`, t`p:\(d\) steht im Nenner im Quadrat. Halbe \(d\) heißt also vierfaches \(n\).`],
+      },
+    ],
+  },
+  {
+    nr: 6, stufe: 1, bild: "06-wuerfel",
+    titel: "Fair oder gezinkt?",
+    text: t`Ein fairer Würfel zeigt die Sechs mit \(p_1 = \frac16\). Ein gezinkter Würfel zeigt sie mit \(p_2 = 0{,}25\). Lea will durch Würfeln herausfinden, welchen sie hat. Die beiden \(2\sigma\)-Prognoseintervalle für \(h\) sollen sich dafür nicht überlappen. Sie schätzt die halbe Breite mit \(\frac{1}{\sqrt n}\) ab.`,
+    grafik: { typ: "zwei", p1: 1 / 6, p2: 0.25, n: 100, c: 2, faust: true, fenster: [0, 0.45] },
+    regler: { name: "n", min: 50, max: 1200, schritt: 10 },
+    teile: [
+      {
+        frage: t`Begründe: Die halbe Breite eines \(2\sigma\)-Prognoseintervalls für \(h\) ist höchstens \(\frac{1}{\sqrt n}\).`,
+        frei: true,
+        loesung: [t`2\cdot\sqrt{\frac{p(1-p)}{n}} \le 2\cdot\sqrt{\frac{1/4}{n}} = \frac{1}{\sqrt n}`, t`p:Denn \(p(1-p)\) ist höchstens \(\frac14\), der Hochpunkt der Parabel liegt bei \(p = \frac12\).`],
+        check: [t`\(c = 2\) eingesetzt`, t`\(p(1-p) \le \frac14\) begründet`],
+      },
+      {
+        frage: t`Zeige: Die Intervalle sind getrennt, wenn \(n > \frac{4}{(p_2 - p_1)^2}\). Wie groß muss \(n\) mindestens sein?`,
+        erg: 577, ganzzahl: true,
+        tipp: t`Die obere Grenze des ersten Intervalls muss unter der unteren Grenze des zweiten liegen.`,
+        loesung: [
+          t`p_1 + \frac{1}{\sqrt n} \lt p_2 - \frac{1}{\sqrt n} \;\Leftrightarrow\; \frac{2}{\sqrt n} \lt p_2 - p_1 \;\Leftrightarrow\; n > \frac{4}{(p_2-p_1)^2}`,
+          t`n > \frac{4}{(0{,}25 - \frac16)^2} = \frac{4}{(\frac1{12})^2} = 576`,
+          t`p:Lea muss mindestens 577-mal würfeln. Schiebe den Regler auf 580 und prüfe es in der Grafik.`,
+        ],
+      },
+    ],
+  },
+
+  // ───────────── Stufe 2: Normalverteilung ─────────────
+  {
+    nr: 7, stufe: 2, bild: "07-koerpergroesse",
+    titel: "Die Körpergröße",
+    text: t`Die Körpergröße \(X\) (in cm) von 18-jährigen Frauen ist näherungsweise normalverteilt mit \(\mu = 167\) und \(\sigma = 6{,}5\).`,
+    grafik: { typ: "normal", mu: 167, s: 6.5 },
+    teile: [
+      {
+        frage: t`An welchen Stellen hat die Glockenkurve ihre Wendestellen? Gib die größere ein.`,
+        erg: 173.5, tol: 0.01,
+        zeige: { wende: true },
+        loesung: [t`p:Die Wendestellen liegen bei \(\mu \pm \sigma\):`, t`167 - 6{,}5 = 160{,}5 \qquad 167 + 6{,}5 = 173{,}5`],
+      },
+      {
+        frage: t`Berechne die Höhe des Hochpunkts \(\varphi_{167;6{,}5}(167)\).`,
+        erg: 0.061376, tol: 0.0003,
+        loesung: [t`\varphi_{\mu;\sigma}(\mu) = \frac{1}{\sigma\sqrt{2\pi}} = \frac{1}{6{,}5\cdot\sqrt{2\pi}} \approx 0{,}0614`],
+      },
+      {
+        frage: t`Wie groß ist der Anteil der Frauen zwischen den beiden Wendestellen?`,
+        erg: 0.6827, tol: 0.002,
+        zeige: { a: 160.5, b: 173.5, wende: true },
+        loesung: [t`P(\mu - \sigma \le X \le \mu + \sigma) \approx 0{,}683`, t`p:Das ist die \(1\sigma\)-Regel: Zwischen den Wendestellen liegen etwa 68,3 %.`],
+      },
+    ],
+  },
+  {
+    nr: 8, stufe: 2, bild: "08-bus",
+    titel: "Wie lange braucht der Bus?",
+    text: t`Die Fahrzeit \(X\) (in Minuten) des Schulbusses ist normalverteilt mit \(\mu = 24\) und \(\sigma = 3\).`,
+    grafik: { typ: "normal", mu: 24, s: 3 },
+    werte: {
+      titel: "Werte von Φ₂₄;₃",
+      zeilen: [[t`\Phi_{24;3}(20)`, "0,0912"], [t`\Phi_{24;3}(22)`, "0,2525"], [t`\Phi_{24;3}(26)`, "0,7475"], [t`\Phi_{24;3}(28)`, "0,9088"], [t`\Phi_{24;3}(30)`, "0,9772"]],
+      hinweis: "So würde dein Taschenrechner sie anzeigen.",
+    },
+    teile: [
+      {
+        frage: t`Wie groß ist die Wahrscheinlichkeit, dass die Fahrt höchstens 20 Minuten dauert?`,
+        erg: 0.0912,
+        zeige: { a: -Infinity, b: 20 },
+        loesung: [t`P(X \le 20) = \Phi_{24;3}(20) \approx 0{,}0912`],
+      },
+      {
+        frage: t`Berechne \(P(22 \le X \le 28)\).`,
+        erg: 0.6563,
+        zeige: { a: 22, b: 28 },
+        loesung: [t`P(22 \le X \le 28) = \Phi_{24;3}(28) - \Phi_{24;3}(22) \approx 0{,}9088 - 0{,}2525 = 0{,}6563`],
+      },
+      {
+        frage: t`Die erste Stunde beginnt 30 Minuten nach der Abfahrt. Mit welcher Wahrscheinlichkeit kommt der Bus zu spät?`,
+        erg: 0.0228,
+        zeige: { a: 30, b: Infinity },
+        tipp: t`\(\Phi\) gibt immer die Fläche links an. Gesucht ist die Fläche rechts.`,
+        loesung: [t`P(X > 30) = 1 - \Phi_{24;3}(30) \approx 1 - 0{,}9772 = 0{,}0228`],
+      },
+    ],
+  },
+  {
+    nr: 9, stufe: 2, bild: "09-apfelsaft",
+    titel: "Apfelsaft abfüllen",
+    text: t`Eine Anlage füllt Apfelsaft in Literflaschen. Die Füllmenge \(X\) (in ml) ist normalverteilt mit \(\mu = 1000\) und \(\sigma = 4\).`,
+    grafik: { typ: "normal", mu: 1000, s: 4 },
+    werte: {
+      titel: "Werte",
+      zeilen: [[t`\Phi_{1000;4}(994)`, "0,0668"], [t`\Phi(z) = 0{,}01 \Rightarrow z`, "−2,3263"], [t`\Phi(z) = 0{,}05 \Rightarrow z`, "−1,6449"], [t`\Phi(z) = 0{,}95 \Rightarrow z`, "1,6449"], [t`\Phi(z) = 0{,}99 \Rightarrow z`, "2,3263"]],
+      hinweis: "z gehört zur Standardnormalverteilung (μ = 0, σ = 1).",
+    },
+    teile: [
+      {
+        frage: t`Wie viel Prozent der Flaschen enthalten weniger als 994 ml?`,
+        erg: 0.0668,
+        zeige: { a: -Infinity, b: 994 },
+        loesung: [t`P(X \lt 994) = \Phi_{1000;4}(994) \approx 0{,}0668`, t`p:Etwa 6,7 % der Flaschen.`],
+      },
+      {
+        frage: t`Welche Füllmenge wird von 99 % der Flaschen überschritten? (ml, zwei Nachkommastellen)`,
+        erg: 990.69, tol: 0.02,
+        zeige: { a: 990.6946, b: Infinity, linien: [{ x: 990.6946, text: "x" }] },
+        tipp: t`Links von der gesuchten Menge liegt 1 %. Rechne \(x = \mu + z\cdot\sigma\).`,
+        loesung: [t`P(X \le x) = 0{,}01 \;\Rightarrow\; x = \mu + z\cdot\sigma = 1000 + (-2{,}3263)\cdot 4 \approx 990{,}69`],
+      },
+      {
+        frage: t`In welchem zu \(\mu\) symmetrischen Bereich liegen 90 % der Füllmengen? Gib die obere Grenze ein.`,
+        erg: 1006.58, tol: 0.02,
+        zeige: { a: 993.4206, b: 1006.5794 },
+        loesung: [t`p:Außerhalb liegen 10 %, also auf jeder Seite 5 %. Die obere Grenze hat links 95 %.`, t`x = 1000 + 1{,}6449\cdot 4 \approx 1006{,}58`, t`p:Der Bereich ist \([993{,}42;\ 1006{,}58]\).`],
+      },
+    ],
+  },
+  {
+    nr: 10, stufe: 2, bild: "10-pizza", spaet: true,
+    titel: "Pizza in 40 Minuten",
+    text: t`Ein Lieferdienst braucht im Mittel \(\mu = 30\) Minuten. Die Lieferzeit ist normalverteilt. Er verspricht: Höchstens 5 % der Lieferungen dauern länger als 40 Minuten.`,
+    grafik: { typ: "normal", mu: 30, s: 6.08 },
+    werte: {
+      titel: "Werte",
+      zeilen: [[t`\Phi(z) = 0{,}90 \Rightarrow z`, "1,2816"], [t`\Phi(z) = 0{,}95 \Rightarrow z`, "1,6449"], [t`\Phi(z) = 0{,}975 \Rightarrow z`, "1,9600"]],
+    },
+    teile: [
+      {
+        frage: t`Wie groß darf \(\sigma\) höchstens sein? (zwei Nachkommastellen)`,
+        erg: 6.08, tol: 0.006,
+        zeige: { a: 40, b: Infinity, linien: [{ x: 40, text: "40" }] },
+        tipp: t`Rechts von 40 liegen 5 %, links also 95 %. Setze in \(40 = \mu + z\cdot\sigma\) ein.`,
+        loesung: [t`P(X > 40) \le 0{,}05 \;\Leftrightarrow\; \Phi_{30;\sigma}(40) \ge 0{,}95`, t`40 = 30 + 1{,}6449\cdot\sigma \;\Rightarrow\; \sigma = \frac{10}{1{,}6449} \approx 6{,}08`, t`p:Ist \(\sigma\) größer, wird die Glocke breiter und rechts von 40 liegt mehr als 5 %.`],
+      },
+      {
+        frage: t`Nach einer neuen Planung ist \(\sigma = 5\). Wie groß darf \(\mu\) jetzt höchstens sein, damit das Versprechen gilt?`,
+        erg: 31.78, tol: 0.006,
+        zeige: { cfg: { s: 5, mu: 31.7757 }, a: 40, b: Infinity, linien: [{ x: 40, text: "40" }] },
+        loesung: [t`40 = \mu + 1{,}6449\cdot 5 \;\Rightarrow\; \mu = 40 - 8{,}22 \approx 31{,}78`],
+      },
+    ],
+  },
+  {
+    nr: 11, stufe: 2, bild: "11-flug",
+    titel: "Überbuchte Flüge",
+    text: t`Eine Fluggesellschaft verkauft für einen Flug 200 Tickets. Jeder Fluggast erscheint unabhängig mit der Wahrscheinlichkeit 90 %. \(X\) ist die Anzahl der erscheinenden Gäste.`,
+    grafik: { typ: "normal", mu: 180, s: 4.2426, binom: { n: 200, p: 0.9 }, x0: 164, x1: 196, xticks: [165, 170, 175, 180, 185, 190, 195] },
+    teile: [
+      {
+        frage: t`Berechne \(\mu\) und \(\sigma\). Ist die Laplace-Bedingung erfüllt? Gib \(\sigma\) ein.`,
+        erg: 4.2426, tol: 0.006,
+        loesung: [t`\mu = 200\cdot 0{,}9 = 180 \qquad \sigma = \sqrt{200\cdot 0{,}9\cdot 0{,}1} = \sqrt{18} \approx 4{,}24`, t`p:\(\sigma > 3\), die Glockenkurve passt also gut zum Histogramm.`],
+      },
+      {
+        frage: t`Berechne den Näherungswert \(\varphi_{180;\sqrt{18}}(175)\) für \(P(X = 175)\).`,
+        erg: 0.046955, tol: 0.0006,
+        zeige: { linien: [{ x: 175, text: "175" }] },
+        loesung: [t`\varphi_{180;\sqrt{18}}(175) = \frac{1}{\sqrt{18}\sqrt{2\pi}}\, e^{-\frac12\left(\frac{-5}{\sqrt{18}}\right)^2} \approx 0{,}0470`, t`p:Genau ist \(B_{200;0{,}9}(175) \approx 0{,}0444\).`],
+      },
+      {
+        frage: t`Bei \(k = 190\) ist der Unterschied zwischen \(\varphi(190) \approx 0{,}0058\) und \(B(190) \approx 0{,}0045\) prozentual viel größer. Erkläre am Histogramm, woran das liegt.`,
+        frei: true,
+        zeige: { linien: [{ x: 190, text: "190" }] },
+        loesung: [t`p:Bei \(p = 0{,}9\) ist das Histogramm nicht ganz symmetrisch. Nach rechts ist bei 200 Schluss, nach links nicht. Die rechte Flanke fällt deshalb steiler ab als die Glockenkurve.`, t`p:Die Glockenkurve ist immer symmetrisch. Am rechten Rand liegt sie über den Säulen.`],
+        check: [t`Histogramm ist schief (Grenze bei 200)`, t`Glockenkurve ist symmetrisch`, t`am Rand ist der relative Fehler groß`],
+      },
+    ],
+  },
+  {
+    nr: 12, stufe: 2,
+    titel: "Ablesen an der Verteilungsfunktion",
+    text: t`Die Grafik zeigt die Verteilungsfunktion \(\Phi_{\mu;\sigma}\) einer normalverteilten Größe \(X\).`,
+    grafik: { typ: "normal", modus: "vf", mu: 12, s: 3, x0: 0, x1: 24, gitter: true, keinHover: true, titel: "Φ<sub>μ;σ</sub>", xticks: [0, 3, 6, 9, 12, 15, 18, 21, 24] },
+    teile: [
+      {
+        frage: t`Lies \(\mu\) ab und begründe.`,
+        erg: 12, tol: 0.2,
+        zeige: { punkte: [12] },
+        loesung: [t`\Phi_{\mu;\sigma}(\mu) = 0{,}5`, t`p:Die Kurve erreicht 0,5 bei \(x = 12\). Also ist \(\mu = 12\).`],
+      },
+      {
+        frage: t`Bestimme \(\sigma\). Nutze, dass im \(1\sigma\)-Intervall etwa 68 % liegen.`,
+        erg: 3, tol: 0.25,
+        zeige: { punkte: [9, 15] },
+        tipp: t`Bei \(\mu + \sigma\) ist \(\Phi \approx 0{,}5 + 0{,}34 = 0{,}84\).`,
+        loesung: [t`\Phi(\mu + \sigma) \approx 0{,}84 \qquad \Phi(\mu - \sigma) \approx 0{,}16`, t`p:Die Kurve hat bei \(x \approx 15\) den Wert 0,84 und bei \(x \approx 9\) den Wert 0,16. Also ist \(\sigma \approx 3\).`],
+      },
+      {
+        frage: t`Die Verteilungsfunktion einer Binomialverteilung sieht anders aus. Beschreibe den Unterschied.`,
+        frei: true,
+        loesung: [t`p:\(F_{n;p}\) ist eine Treppe. Sie springt nur bei ganzen Zahlen \(k\), die Sprunghöhe ist \(P(X = k)\). Dazwischen ist sie waagerecht.`, t`p:\(\Phi_{\mu;\sigma}\) ist glatt und steigt überall. Am steilsten ist sie bei \(\mu\), dort hat sie ihre Wendestelle.`],
+        check: [t`Treppe mit Sprüngen bei ganzen \(k\)`, t`\(\Phi\) glatt, ohne Sprünge`, t`steilste Stelle bei \(\mu\)`],
+      },
+    ],
+  },
+  {
+    nr: 13, stufe: 2, bild: "13-halbmarathon", spaet: true,
+    titel: "Der Halbmarathon",
+    text: t`Beim Halbmarathon einer Stadt ist die Laufzeit \(X\) (in Minuten) normalverteilt mit \(\mu = 125\) und \(\sigma = 18\).`,
+    grafik: { typ: "normal", mu: 125, s: 18 },
+    werte: {
+      titel: "Werte",
+      zeilen: [[t`\Phi_{125;18}(95)`, "0,0478"], [t`\Phi_{125;18}(110)`, "0,2023"], [t`\Phi_{125;18}(140)`, "0,7977"], [t`\Phi(z) = 0{,}7 \Rightarrow z`, "0,5244"], [t`\Phi(z) = 0{,}8 \Rightarrow z`, "0,8416"], [t`\Phi(z) = 0{,}9 \Rightarrow z`, "1,2816"]],
+    },
+    teile: [
+      {
+        frage: t`Berechne \(P(110 \lt X \le 140)\).`,
+        erg: 0.5953,
+        zeige: { a: 110, b: 140 },
+        loesung: [t`P(110 \lt X \le 140) = 0{,}7977 - 0{,}2023 = 0{,}5954`, t`p:Mit genaueren Werten: \(0{,}5953\).`],
+      },
+      {
+        frage: t`Wer unter 95 Minuten bleibt, bekommt eine Medaille. Wie viel Prozent der Läufer sind das?`,
+        erg: 0.0478,
+        zeige: { a: -Infinity, b: 95 },
+        loesung: [t`P(X \le 95) = \Phi_{125;18}(95) \approx 0{,}0478`, t`p:Etwa 4,8 % der Läufer.`],
+      },
+      {
+        frage: t`Erkläre ohne zu rechnen, warum \(P(X > 140) = P(X \lt 110)\) gilt.`,
+        frei: true,
+        zeige: { a: 140, b: Infinity, a2: -Infinity, b2: 110 },
+        loesung: [t`p:110 und 140 liegen beide 15 Minuten von \(\mu = 125\) entfernt. Die Glockenkurve ist symmetrisch zu \(\mu\). Die beiden äußeren Flächen sind deshalb gleich groß.`, t`P(X > 140) = 1 - 0{,}7977 = 0{,}2023 = \Phi_{125;18}(110)`],
+        check: [t`gleicher Abstand zu \(\mu\)`, t`Symmetrie der Glockenkurve`],
+      },
+      {
+        frage: t`In welchem zu \(\mu\) symmetrischen Zeitraum kommen 60 % der Läufer an? Gib die untere Grenze ein (zwei Nachkommastellen).`,
+        erg: 109.85, tol: 0.03,
+        zeige: { a: 109.8508, b: 140.1492 },
+        tipp: t`Außerhalb liegen 40 %, auf jeder Seite also 20 %.`,
+        loesung: [t`P(\mu - a \le X \le \mu + a) = 0{,}6 \;\Rightarrow\; \Phi(z) = 0{,}8,\ z = 0{,}8416`, t`a = 0{,}8416\cdot 18 \approx 15{,}15 \;\Rightarrow\; [109{,}85;\ 140{,}15]`],
+      },
+    ],
+  },
+  {
+    nr: 14, stufe: 2, bild: "14-muesli", spaet: true,
+    titel: "Die Müslimaschine",
+    text: t`Auf den Müslipackungen steht „500 g“. Die Abfüllmaschine füllt normalverteilt mit \(\sigma = 4\) g. Den Mittelwert \(\mu\) kann man einstellen. Im Moment ist \(\mu = 505\) g.`,
+    grafik: { typ: "normal", mu: 505, s: 4, x0: 488, x1: 522, xticks: [490, 495, 500, 505, 510, 515, 520] },
+    werte: {
+      titel: "Werte",
+      zeilen: [[t`\Phi_{505;4}(500)`, "0,1056"], [t`\Phi_{505;3}(500)`, "0,0478"], [t`\Phi(z) = 0{,}02 \Rightarrow z`, "−2,0537"], [t`\Phi(z) = 0{,}05 \Rightarrow z`, "−1,6449"]],
+    },
+    teile: [
+      {
+        frage: t`Wie groß ist der Anteil der Packungen mit weniger als 500 g?`,
+        erg: 0.1056,
+        zeige: { a: -Infinity, b: 500 },
+        loesung: [t`P(X \lt 500) = \Phi_{505;4}(500) \approx 0{,}1056`],
+      },
+      {
+        frage: t`Höchstens 2 % der Packungen dürfen unter 500 g liegen. Auf welchen Wert muss \(\mu\) mindestens eingestellt werden? (zwei Nachkommastellen)`,
+        erg: 508.21, tol: 0.02,
+        zeige: { cfg: { zweite: { mu: 508.215, s: 4, name: "neu: μ = 508,21" } }, a: -Infinity, b: 500 },
+        loesung: [t`500 = \mu + (-2{,}0537)\cdot 4 \;\Rightarrow\; \mu = 500 + 8{,}21 \approx 508{,}21`, t`p:Die Glocke rutscht nach rechts (gestrichelte Kurve), bis links von 500 nur noch 2 % liegen.`],
+      },
+      {
+        frage: t`Statt \(\mu\) zu erhöhen, kann man die Maschine genauer machen: \(\sigma = 3\) bei \(\mu = 505\). Wie groß ist der Anteil unter 500 g jetzt? Lohnt sich das, um die 2-%-Grenze einzuhalten?`,
+        erg: 0.0478,
+        zeige: { cfg: { zweite: { mu: 505, s: 3, name: "neu: σ = 3" } }, a: -Infinity, b: 500 },
+        loesung: [t`P(X \lt 500) = \Phi_{505;3}(500) \approx 0{,}0478`, t`p:Der Anteil sinkt von 10,6 % auf 4,8 %. Das reicht noch nicht für 2 %. Man müsste \(\mu\) trotzdem etwas erhöhen oder \(\sigma\) weiter senken.`],
+      },
+    ],
+  },
+
+  // ───────────── Stufe 3: Klausurtraining ─────────────
+  {
+    nr: 15, stufe: 3, teil: "A",
+    titel: "Die σ-Tabelle",
+    text: t`Ohne Taschenrechner. Ein Zufallsversuch hat die Trefferwahrscheinlichkeit \(p = 0{,}2\). Er wird \(n\)-mal durchgeführt.`,
+    grafik: { typ: "binom", n: 100, p: 0.2, rel: true }, spaet: true,
+    werte: {
+      titel: "Tabelle zum Ausfüllen",
+      zeilen: [[t`n = 25`, t`\sigma = \;?`], [t`n = 100`, t`\sigma = \;?`], [t`n = 400`, t`\sigma = \;?`]],
+      hinweis: "Rechne im Kopf oder auf Papier.",
+    },
+    teile: [
+      {
+        frage: t`Berechne \(\sigma\) für \(n = 100\).`,
+        erg: 4, tol: 0.001,
+        loesung: [t`\sigma = \sqrt{100\cdot 0{,}2\cdot 0{,}8} = \sqrt{16} = 4`, t`p:Ebenso: \(n = 25\): \(\sigma = \sqrt 4 = 2\); \(n = 400\): \(\sigma = \sqrt{64} = 8\).`],
+      },
+      {
+        frage: t`Gib das \(2\sigma\)-Prognoseintervall für die relative Häufigkeit \(h\) bei \(n = 400\) an. Gib die untere Grenze ein.`,
+        erg: 0.16, tol: 0.0003,
+        zeige: { cfg: { n: 400 }, band: [0.16, 0.24] },
+        loesung: [t`\left[\frac{\mu - 2\sigma}{n};\ \frac{\mu + 2\sigma}{n}\right] = \left[\frac{80 - 16}{400};\ \frac{80 + 16}{400}\right] = [0{,}16;\ 0{,}24]`],
+      },
+      {
+        frage: t`Vergleiche die Intervalle für \(h\) bei \(n = 25\), \(100\) und \(400\). Formuliere eine Regel.`,
+        frei: true,
+        zeige: { cfg: { n: 25 }, band: [0.04, 0.36] },
+        loesung: [t`p:\(n = 25\): \([0{,}04;\ 0{,}36]\), \(n = 100\): \([0{,}12;\ 0{,}28]\), \(n = 400\): \([0{,}16;\ 0{,}24]\).`, t`p:Bei vierfachem \(n\) wird das Intervall halb so breit. Die halbe Breite \(2\sqrt{\frac{p(1-p)}{n}}\) ist proportional zu \(\frac{1}{\sqrt n}\).`],
+        check: [t`alle drei Intervalle richtig`, t`vierfaches \(n\) → halbe Breite`, t`Begründung mit \(\frac{1}{\sqrt n}\)`],
+      },
+    ],
+  },
+  {
+    nr: 16, stufe: 3, teil: "A",
+    titel: "Wie viele Befragte?",
+    text: t`Ohne Taschenrechner. Bei einer Umfrage soll das Konfidenzintervall zur Sicherheit 95,4 % (\(c = 2\)) eine halbe Breite von höchstens \(d\) haben. Über den Anteil ist nichts bekannt.`,
+    grafik: { typ: "breite", c: 2, p: 0.5, nmax: 2000, ymax: 0.12 }, spaet: true,
+    teile: [
+      {
+        frage: t`Zeige: Für \(d = 0{,}05\) reichen \(n = 400\) Befragte.`,
+        erg: 400, ganzzahl: true,
+        zeige: { d: 0.05 },
+        loesung: [t`n \ge \frac{c^2}{4d^2} = \frac{4}{4\cdot 0{,}0025} = \frac{1}{0{,}0025} = 400`],
+      },
+      {
+        frage: t`Wie viele Befragte braucht man für \(d = 0{,}025\)?`,
+        erg: 1600, ganzzahl: true,
+        zeige: { d: 0.025 },
+        loesung: [t`p:\(d\) halbiert, also \(n\) vervierfacht: \(4\cdot 400 = 1600\).`],
+      },
+    ],
+  },
+  {
+    nr: 17, stufe: 3, teil: "A", bild: "A3-schrauben",
+    titel: "Schrauben aus der Maschine",
+    text: t`Ohne Taschenrechner. Die Länge \(X\) (in mm) von Schrauben ist normalverteilt mit \(\mu = 40\) und \(\sigma = 0{,}5\). Nutze die σ-Regeln (68,3 %, 95,4 %, 99,7 %).`,
+    grafik: { typ: "normal", mu: 40, s: 0.5 }, spaet: true,
+    teile: [
+      {
+        frage: t`Wie groß ist \(P(39 \le X \le 41)\) ungefähr?`,
+        erg: 0.954, tol: 0.002,
+        zeige: { a: 39, b: 41 },
+        loesung: [t`39 = \mu - 2\sigma,\quad 41 = \mu + 2\sigma \;\Rightarrow\; P \approx 0{,}954`],
+      },
+      {
+        frage: t`Schrauben über 41 mm werden aussortiert. Wie groß ist ihr Anteil ungefähr?`,
+        erg: 0.023, tol: 0.0015,
+        zeige: { a: 41, b: Infinity },
+        tipp: t`Außerhalb von \([\mu - 2\sigma;\ \mu + 2\sigma]\) liegen 4,6 %, verteilt auf zwei gleiche Seiten.`,
+        loesung: [t`P(X > 41) \approx \frac{1 - 0{,}954}{2} = 0{,}023`],
+      },
+      {
+        frage: t`Skizziere die Glockenkurve. Trage Hochpunkt und Wendestellen ein. Beschreibe, wie sich die Kurve ändert, wenn die Maschine genauer arbeitet.`,
+        frei: true,
+        zeige: { wende: true, cfg: { zweite: { mu: 40, s: 0.35, name: "genauer: σ = 0,35" } } },
+        loesung: [t`p:Hochpunkt bei \(x = 40\) mit der Höhe \(\frac{1}{0{,}5\sqrt{2\pi}} \approx 0{,}8\). Wendestellen bei 39,5 und 40,5.`, t`p:Genauer heißt kleineres \(\sigma\). Die Kurve wird schmaler und höher, denn die Fläche bleibt 1. Die Wendestellen rücken näher an 40.`],
+        check: [t`Hochpunkt bei 40`, t`Wendestellen bei 39,5 und 40,5`, t`kleineres \(\sigma\): schmaler und höher`, t`Fläche bleibt 1`],
+      },
+    ],
+  },
+  {
+    nr: 18, stufe: 3, teil: "B", bild: "B1-holzquader", spaet: true,
+    titel: "Der Holzquader als Würfel",
+    text: t`Ein Holzquader hat Augen von 1 bis 6 auf seinen Flächen. Die Fläche mit der Sechs nimmt 25,2 % der Oberfläche ein. Lisa vermutet, dass die Sechs mit der Wahrscheinlichkeit 0,252 fällt. Sie wirft 1000-mal und erhält 287 Sechsen.`,
+    grafik: { typ: "ellipse", n: 1000, c: 1.96, fenster: [0.2, 0.36] },
+    teile: [
+      {
+        frage: t`Bestimme das 95-%-Konfidenzintervall exakt. Gib die untere Grenze ein.`,
+        erg: 0.259819, tol: 0.0003,
+        zeige: { h: 0.287 },
+        loesung: [
+          t`h = 0{,}287:\quad (0{,}287 - p)^2 = \frac{1{,}96^2}{1000}\,p(1-p)`,
+          t`1{,}0038416\,p^2 - 0{,}5778416\,p + 0{,}082369 = 0`,
+          t`p_1 \approx 0{,}2598,\quad p_2 \approx 0{,}3158`,
+        ],
+      },
+      {
+        frage: t`Gib die obere Grenze ein.`,
+        erg: 0.315811, tol: 0.0003,
+        zeige: { h: 0.287 },
+        loesung: [t`p_2 \approx 0{,}3158`],
+      },
+      {
+        frage: t`Beurteile Lisas Vermutung.`,
+        frei: true,
+        zeige: { h: 0.287, p: 0.252 },
+        loesung: [t`p:\(0{,}252\) liegt nicht im Konfidenzintervall \([0{,}2598;\ 0{,}3158]\). Das Ergebnis spricht gegen die Vermutung.`, t`p:Die Sechs fällt öfter, als ihr Flächenanteil sagt. Ein Quader ist eben kein symmetrischer Würfel: Er landet lieber auf großen, flachen Seiten.`],
+        check: [t`0,252 liegt nicht im Intervall`, t`Vermutung wird verworfen (mit Sicherheit 95 %)`, t`Deutung im Sachzusammenhang`],
+      },
+    ],
+  },
+  {
+    nr: 19, stufe: 3, teil: "B", spaet: true,
+    titel: "Trichter und Ellipse",
+    text: t`Bei einem Versuch mit \(n = 100\) Durchführungen arbeitet man mit \(c = 2\).`,
+    grafik: { typ: "ellipse", n: 100, c: 2, fenster: [0, 0.7] },
+    teile: [
+      {
+        frage: t`Bestimme das Prognoseintervall für \(h\) bei \(p = 0{,}3\). Gib die obere Grenze ein.`,
+        erg: 0.391652, tol: 0.0003,
+        zeige: { p: 0.3 },
+        loesung: [t`0{,}3 \pm 2\cdot\sqrt{\frac{0{,}3\cdot 0{,}7}{100}} = 0{,}3 \pm 0{,}0917 \;\Rightarrow\; [0{,}2083;\ 0{,}3917]`],
+      },
+      {
+        frage: t`Gemessen wird \(h = 0{,}4\). Bestimme das Konfidenzintervall exakt. Gib die untere Grenze ein.`,
+        erg: 0.307692, tol: 0.0003,
+        zeige: { h: 0.4 },
+        loesung: [t`(0{,}4 - p)^2 = 0{,}04\,p(1-p)`, t`1{,}04\,p^2 - 0{,}84\,p + 0{,}16 = 0 \;\Rightarrow\; p^2 - \frac{21}{26}p + \frac{2}{13} = 0`, t`p_1 = \frac{4}{13} \approx 0{,}3077,\qquad p_2 = 0{,}5`],
+      },
+      {
+        frage: t`Erkläre mit der Grafik, warum \(p = 0{,}3\) nicht im Konfidenzintervall liegt, obwohl \(0{,}3\) und \(0{,}4\) nah beieinander sind.`,
+        frei: true,
+        zeige: { p: 0.3, h: 0.4 },
+        loesung: [t`p:Das Prognoseintervall zu \(p = 0{,}3\) endet bei \(0{,}3917\). Der Messwert \(h = 0{,}4\) liegt knapp darüber.`, t`p:In der Grafik trifft die senkrechte Linie bei \(p = 0{,}3\) die Höhe 0,4 knapp außerhalb der Ellipse. Deshalb liegt 0,3 knapp außerhalb des Konfidenzintervalls \([0{,}3077;\ 0{,}5]\).`],
+        check: [t`0,4 liegt nicht im Prognoseintervall von 0,3`, t`Zusammenhang Prognose ↔ Konfidenz`, t`Bezug zur Grafik`],
+      },
+    ],
+  },
+  {
+    nr: 20, stufe: 3, teil: "B", bild: "B3-honig", spaet: true,
+    titel: "Honiggläser",
+    text: t`Eine Imkerei füllt Honig in Gläser. Die Füllmenge \(X\) (in g) ist normalverteilt mit \(\mu = 500\) und \(\sigma = 6\). Gläser unter 490 g gelten als zu leicht.`,
+    grafik: { typ: "normal", mu: 500, s: 6 },
+    werte: {
+      titel: "Werte",
+      zeilen: [[t`\Phi_{500;6}(490)`, "0,0478"], [t`\Phi_{500;6}(510)`, "0,9522"], [t`\Phi_{500;6}(512)`, "0,9772"], [t`\Phi(z) = 0{,}01 \Rightarrow z`, "−2,3263"], [t`\Phi(z) = 0{,}05 \Rightarrow z`, "−1,6449"]],
+    },
+    teile: [
+      {
+        frage: t`Berechne \(P(490 \le X \le 510)\).`,
+        erg: 0.9044,
+        zeige: { a: 490, b: 510 },
+        loesung: [t`P(490 \le X \le 510) = 0{,}9522 - 0{,}0478 = 0{,}9044`],
+      },
+      {
+        frage: t`Welche Füllmenge erreichen 99 % der Gläser mindestens? (zwei Nachkommastellen)`,
+        erg: 486.04, tol: 0.02,
+        zeige: { a: 486.0419, b: Infinity, linien: [{ x: 486.0419, text: "x" }] },
+        loesung: [t`x = 500 + (-2{,}3263)\cdot 6 \approx 486{,}04`],
+      },
+      {
+        frage: t`Die Maschine wird um \(d\) Gramm höher eingestellt. Wie groß muss \(d\) mindestens sein, damit höchstens 1 % der Gläser zu leicht sind?`,
+        erg: 3.96, tol: 0.02,
+        zeige: { cfg: { zweite: { mu: 503.96, s: 6, name: "μ = 503,96" } }, a: -Infinity, b: 490 },
+        loesung: [t`490 = (500 + d) + (-2{,}3263)\cdot 6 \;\Rightarrow\; d = 13{,}96 - 10 = 3{,}96`],
+      },
+      {
+        frage: t`Bei einer Kontrolle sind 23 von 200 Gläsern zu leicht. Die Imkerei rechnet mit dem Sollwert \(p_0 = 0{,}0478\) und dem \(2\sigma\)-Prognoseintervall. Muss sie die Maschine prüfen? Gib die obere Grenze des Prognoseintervalls ein.`,
+        erg: 0.077959, tol: 0.0003,
+        tipp: t`Der Sollwert \(p_0\) ist \(P(X \lt 490)\) bei \(\mu = 500\). Vergleiche \(h = \frac{23}{200}\) mit dem Prognoseintervall für \(h\).`,
+        loesung: [t`0{,}0478 \pm 2\cdot\sqrt{\frac{0{,}0478\cdot 0{,}9522}{200}} = 0{,}0478 \pm 0{,}0302 \;\Rightarrow\; [0{,}0176;\ 0{,}0780]`, t`h = \frac{23}{200} = 0{,}115`, t`p:\(h\) liegt deutlich über dem Prognoseintervall. Die Maschine sollte geprüft werden.`],
+      },
+    ],
+  },
+];
+
+/* ───────── Seite aufbauen ───────── */
+const SPEICHER = "normalverteilung-uebungen-v1";
+const geloest = new Set();
+let texte = {};
+try { for (const k of JSON.parse(localStorage.getItem(SPEICHER) || "[]")) geloest.add(k); } catch (e) {}
+try { texte = JSON.parse(localStorage.getItem(SPEICHER + "-texte") || "{}"); } catch (e) {}
+const speichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify([...geloest])); } catch (e) {} };
+const texteSpeichern = () => { try { localStorage.setItem(SPEICHER + "-texte", JSON.stringify(texte)); } catch (e) {} };
+const AUGE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M9 20V4M14 20v-7M19 20v-11"/></svg>`;
+const alleMitErgebnis = [];
+
+/* Ergebnis-Prüfung (gemeinsam für Kurzchecks und Aufgaben) */
+function pruefFormular(teil, id, li) {
+  const form = document.createElement("form");
+  form.style.display = "contents";
+  const istW = !teil.ganzzahl && teil.erg < 1 && (teil.tol ?? 0.0006) < 0.001;
+  form.innerHTML = `<input type="text" inputmode="decimal" autocomplete="off" aria-label="Ergebnis zu ${id}" placeholder="${teil.ganzzahl ? "z. B. 7" : istW ? "z. B. 0,1234" : "z. B. 2,45"}"><button type="submit">Prüfen</button>`;
+  const meldung = document.createElement("span");
+  meldung.className = "meldung";
+  meldung.setAttribute("aria-live", "polite");
+  form.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const z = zahl(form.querySelector("input").value);
+    meldung.className = "meldung";
+    if (!z) { meldung.textContent = "Bitte eine Zahl eingeben."; return; }
+    let x = z.x;
+    if (!teil.ganzzahl && !z.prozent && x > 1 && teil.erg < 1) x /= 100;
+    const d = Math.abs(x - teil.erg), tol = teil.tol ?? 0.0006;
+    if (teil.ganzzahl ? x === teil.erg : d <= tol) {
+      meldung.textContent = "Richtig!";
+      meldung.classList.add("richtig");
+      li.classList.add("geloest");
+      geloest.add(id); speichern(); fortschritt();
+    } else if (!teil.ganzzahl && d <= Math.max(0.006, tol * 3)) {
+      meldung.textContent = "Fast. Runde genauer.";
+      meldung.classList.add("fast");
+    } else if (teil.ganzzahl && Math.abs(x - teil.erg) === 1) {
+      meldung.textContent = "Knapp daneben. Prüfe, ob du richtig gerundet hast.";
+      meldung.classList.add("fast");
+    } else {
+      meldung.textContent = "Noch nicht. Prüfe deinen Ansatz.";
+      meldung.classList.add("falsch");
+    }
+  });
+  if (geloest.has(id)) li.classList.add("geloest");
+  return [form, meldung];
+}
+function loesungsKasten(teil, titel) {
+  const d = document.createElement("details");
+  d.className = "loesung";
+  d.innerHTML = `<summary>${titel}</summary><div class="rechnung"></div>`;
+  const r = d.querySelector(".rechnung");
+  for (const zeile of teil.loesung) {
+    if (zeile.startsWith("p:")) { const p = document.createElement("p"); p.innerHTML = zeile.slice(2); r.appendChild(p); }
+    else { const div = document.createElement("div"); katex.render(zeile, div, { displayMode: true, throwOnError: false }); r.appendChild(div); }
+  }
+  if (teil.check) {
+    r.insertAdjacentHTML("beforeend", `<p class="checktitel">Darauf kommt es an</p><ul class="check">${teil.check.map((c) => `<li>${c}</li>`).join("")}</ul>`);
+  }
+  return d;
+}
+
+/* ── Teil 1: Erklärkapitel ── */
+const kapBox = document.getElementById("kapitel");
+for (const k of KAPITEL) {
+  const art = document.createElement("article");
+  art.className = "kapitel";
+  art.id = `kapitel-${k.nr}`;
+  art.innerHTML = `<div class="text"><span class="knr">${k.nr}</span><h3>${k.titel}</h3>${k.text}</div><div><div class="diagramm"></div><div class="steuerung"></div></div>`;
+  kapBox.appendChild(art);
+  const g = baueGrafik(art.querySelector(".diagramm"), k.grafik);
+  const st = art.querySelector(".steuerung");
+  const werte = {};
+  for (const r of k.regler) {
+    werte[r.name] = r.wert;
+    const lab = document.createElement("label");
+    lab.className = "regler";
+    lab.innerHTML = `<span>\\(${r.label}\\)</span><input type="range" min="${r.min}" max="${r.max}" step="${r.schritt}" value="${r.wert}" aria-label="${r.name}"><output>${fmtZ(r.wert, r.d)}</output>`;
+    const inp = lab.querySelector("input"), out = lab.querySelector("output");
+    inp.addEventListener("input", () => { werte[r.name] = Number(inp.value); out.textContent = fmtZ(werte[r.name], r.d); k.male(werte, g); });
+    st.appendChild(lab);
+  }
+  if (k.wahlC) {
+    werte.c = k.wahlC;
+    const zeile = document.createElement("div");
+    zeile.className = "reglerzeile";
+    zeile.innerHTML = `<span>\\(c\\) =</span><span class="wahl" role="group" aria-label="Sicherheit c">${[1, 1.64, 1.96, 2, 2.58, 3].map((c) => `<button type="button" data-c="${c}" aria-pressed="${c === k.wahlC}" title="${C_PROZENT[c]}">${fmtZ(c, 2)}</button>`).join("")}</span>`;
+    zeile.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      werte.c = Number(b.dataset.c);
+      zeile.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      k.male(werte, g);
+    }));
+    st.appendChild(zeile);
+  }
+  if (k.relSchalter) {
+    werte.rel = false;
+    const zeile = document.createElement("div");
+    zeile.className = "reglerzeile";
+    zeile.innerHTML = `<span>Achse:</span><span class="wahl" role="group" aria-label="Achse"><button type="button" data-r="0" aria-pressed="true">Anzahl X</button><button type="button" data-r="1" aria-pressed="false">relative Häufigkeit h</button></span>`;
+    zeile.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      werte.rel = b.dataset.r === "1";
+      zeile.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      k.male(werte, g);
+    }));
+    st.appendChild(zeile);
+  }
+  k.male(werte, g);
+  // Kurzcheck
+  const kc = document.createElement("div");
+  kc.className = "kurzcheck";
+  kc.innerHTML = `<span class="kc">Kurzcheck</span>`;
+  const li = document.createElement("div");
+  li.className = "teil";
+  li.innerHTML = `<div>${k.check.frage}</div>`;
+  const wz = document.createElement("div");
+  wz.className = "werkzeuge";
+  wz.style.marginLeft = "0";
+  const id = `kap-${k.nr}`;
+  alleMitErgebnis.push(id);
+  const [form, meldung] = pruefFormular(k.check, id, li);
+  wz.append(form, meldung);
+  li.appendChild(wz);
+  const d = loesungsKasten(k.check, "Lösung");
+  d.style.marginLeft = "0";
+  li.appendChild(d);
+  kc.appendChild(li);
+  art.appendChild(kc);
+}
+
+/* ── Teil 2 und 3: Aufgaben ── */
+const STUFEN = { 1: "Prognose und Konfidenz", 2: "Normalverteilung", 3: "Klausurtraining" };
+const main = document.getElementById("aufgaben");
+for (const a of AUFGABEN) {
+  if (a.nr === 1) main.insertAdjacentHTML("beforeend", `<div class="abschnitt" data-stufe="12"><h2>Teil 2 · <span>Üben</span></h2><p>Sachaufgaben in zwei Stufen. Prüfe deine Ergebnisse. Die Musterlösung klappst du erst danach auf.</p></div>`);
+  if (a.nr === 15) main.insertAdjacentHTML("beforeend", `<div class="abschnitt" data-stufe="3"><h2>Teil 3 · <span>Klausurtraining</span></h2><p>Wie in der Klausur: Teil A ohne Hilfsmittel, Teil B mit Taschenrechner und Formelsammlung. Die Grafik erscheint erst mit der Musterlösung.</p></div>`);
+  const art = document.createElement("article");
+  art.className = "aufgabe";
+  art.id = `aufgabe-${a.nr}`;
+  art.dataset.stufe = a.stufe;
+  const teilPille = a.teil ? `<span class="teilpille">Teil ${a.teil} · ${a.teil === "A" ? "ohne Hilfsmittel" : "mit Hilfsmitteln"}</span>` : "";
+  art.innerHTML = `
+    <div class="kopf${a.bild ? "" : " ohne"}"${a.bild ? ` style="background-image:url('bilder/${a.bild}.webp')"` : ""}>
+      <div class="zeile"><span class="nummer">${a.nr}</span><span class="stufe s${a.stufe}">${STUFEN[a.stufe]}</span>${teilPille}</div>
+      <h2>${a.titel}</h2>
+      <p>${a.text}</p>
+    </div>
+    <div class="inhalt"><ol class="teile"></ol><div class="seite"></div></div>`;
+  main.appendChild(art);
+  const liste = art.querySelector(".teile");
+  const seite = art.querySelector(".seite");
+  if (a.werte) {
+    const w = document.createElement("div");
+    w.className = "werte";
+    w.innerHTML = `<div class="titel">${a.werte.titel}</div><table>${a.werte.zeilen.map(([l, r]) => `<tr><td>${tex(l)}</td><td>${r.includes("\\") ? tex(r) : r}</td></tr>`).join("")}</table>${a.werte.hinweis ? `<p class="hinweis">${a.werte.hinweis}</p>` : ""}`;
+    seite.appendChild(w);
+  }
+  const box = document.createElement("div");
+  box.className = "diagramm";
+  seite.appendChild(box);
+  const g = baueGrafik(box, a.grafik);
+  const grundCfg = Object.assign({}, a.grafik);
+  if (a.regler) {
+    const r = a.regler;
+    const lab = document.createElement("label");
+    lab.className = "regler";
+    lab.innerHTML = `<span>\\(${r.name}\\)</span><input type="range" min="${r.min}" max="${r.max}" step="${r.schritt}" value="${a.grafik[r.name]}" aria-label="${r.name}"><output>${a.grafik[r.name]}</output>`;
+    const inp = lab.querySelector("input"), out = lab.querySelector("output");
+    inp.addEventListener("input", () => { out.textContent = inp.value; g.setze({ [r.name]: Number(inp.value) }); });
+    box.appendChild(lab);
+  }
+  let zu = false;
+  const hinweisZu = document.createElement("p");
+  if (a.spaet) {
+    zu = true;
+    box.classList.add("zu");
+    hinweisZu.textContent = "Die Grafik erscheint, sobald du eine Musterlösung aufklappst.";
+    box.prepend(hinweisZu);
+    [...box.children].forEach((c) => { if (c !== hinweisZu) c.hidden = true; });
+  }
+  const aufdecken = () => {
+    if (!zu) return;
+    zu = false;
+    box.classList.remove("zu");
+    hinweisZu.remove();
+    [...box.children].forEach((c) => (c.hidden = false));
+  };
+
+  a.teile.forEach((teil, i) => {
+    const bu = "abcdefg"[i];
+    const id = `${a.nr}${bu}`;
+    const li = document.createElement("li");
+    li.className = "teil";
+    li.innerHTML = `<div class="frage"><span class="buchstabe">${bu})</span><div>${teil.frage}</div></div>`;
+    const aktivieren = () => {
+      if (zu) return;
+      liste.querySelectorAll(".teil.aktiv").forEach((x) => x.classList.remove("aktiv"));
+      li.classList.add("aktiv");
+      // Grundzustand wiederherstellen, dann Teil-Zustand zeigen
+      Object.keys(g.cfg).forEach((k) => { if (!(k in grundCfg)) delete g.cfg[k]; });
+      Object.assign(g.cfg, grundCfg);
+      g.zeige(teil.zeige ? Object.assign({}, teil.zeige, teil.zeige.cfg ? { cfg: Object.assign({}, teil.zeige.cfg) } : {}) : {});
+    };
+    const wz = document.createElement("div");
+    wz.className = "werkzeuge";
+    if (teil.erg !== undefined) {
+      alleMitErgebnis.push(id);
+      const [form, meldung] = pruefFormular(teil, id, li);
+      wz.appendChild(form);
+      if (teil.zeige && !a.spaet) {
+        const zb = document.createElement("button");
+        zb.type = "button"; zb.className = "zeigen"; zb.innerHTML = `${AUGE} In der Grafik`;
+        zb.addEventListener("click", () => {
+          aktivieren();
+          const r = box.getBoundingClientRect();
+          if (r.top < 60 || r.bottom > window.innerHeight) box.scrollIntoView({ block: "center" });
+        });
+        wz.appendChild(zb);
+      }
+      wz.appendChild(meldung);
+      li.appendChild(wz);
+    } else if (teil.frei) {
+      const fr = document.createElement("div");
+      fr.className = "frei";
+      fr.innerHTML = `<textarea aria-label="Deine Antwort zu ${id}" placeholder="Schreib hier deine Antwort, dann vergleiche mit der Musterantwort."></textarea>`;
+      const ta = fr.querySelector("textarea");
+      ta.value = texte[id] || "";
+      ta.addEventListener("input", () => { texte[id] = ta.value; texteSpeichern(); });
+      li.appendChild(fr);
+      if (teil.zeige && !a.spaet) {
+        const zb = document.createElement("button");
+        zb.type = "button"; zb.className = "zeigen"; zb.innerHTML = `${AUGE} In der Grafik`;
+        zb.addEventListener("click", aktivieren);
+        wz.appendChild(zb);
+        li.appendChild(wz);
+      }
+    }
+    if (teil.tipp) {
+      const d = document.createElement("details");
+      d.className = "tipp";
+      d.innerHTML = `<summary>Tipp</summary><div class="rechnung"><p>${teil.tipp}</p></div>`;
+      li.appendChild(d);
+    }
+    const d = loesungsKasten(teil, teil.frei ? "Musterantwort" : "Musterlösung");
+    d.addEventListener("toggle", () => { if (d.open) { aufdecken(); aktivieren(); } });
+    li.appendChild(d);
+    liste.appendChild(li);
+  });
+}
+formelnSetzen(document.body);
+
+function fortschritt() {
+  const n = alleMitErgebnis.filter((id) => geloest.has(id)).length;
+  document.getElementById("zaehler").textContent = `${n} von ${alleMitErgebnis.length} Ergebnissen richtig`;
+  document.getElementById("fbalken").style.width = `${(100 * n) / alleMitErgebnis.length}%`;
+}
+fortschritt();
+
+document.querySelectorAll(".filter button").forEach((b) =>
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".filter button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    const s = b.dataset.stufe;
+    document.querySelectorAll(".aufgabe").forEach((art) => (art.hidden = s !== "0" && art.dataset.stufe !== s));
+    document.querySelectorAll("main .abschnitt").forEach((h) => (h.hidden = s !== "0" && !h.dataset.stufe.includes(s)));
+  }),
+);
+
+</script>
+<!-- rechtliches --><style>.erik-recht{font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center;padding:18px 12px 22px;opacity:.75}.erik-recht a{color:inherit}@media print{.erik-recht{display:none}}</style><footer class="erik-recht"><a href="https://dm-pkg.de/impressum.html">Impressum</a> · <a href="https://dm-pkg.de/datenschutz.html">Datenschutz</a></footer><!-- /rechtliches --></body>
+</html>
